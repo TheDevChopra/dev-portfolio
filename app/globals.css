@@ -1,41 +1,33 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #f4f1ea;
+  --color-mute: #8a8780;
+  --color-line: rgb(244 241 234 / 0.12);
+  --color-signal: #d4ff3a;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  overflow-x: hidden;
+html { scroll-behavior: smooth; }
+body { background: var(--color-ink); color: var(--color-paper); }
+::selection { background: var(--color-signal); color: var(--color-ink); }
+
+.grain::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection {
-  background: #3A6FF8;
-  color: #ffffff;
-}
+.prose-dc { color: rgb(244 241 234 / .82); font-size: 1.125rem; line-height: 1.8; }
+.prose-dc h2 { color: var(--color-paper); font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; margin: 2.5rem 0 1rem; }
+.prose-dc h3 { color: var(--color-paper); font-size: 1.25rem; font-weight: 600; margin: 2rem 0 .75rem; }
+.prose-dc p { margin: 1.1rem 0; }
+.prose-dc a { color: var(--color-signal); text-decoration: underline; text-underline-offset: 3px; }
+.prose-dc ul, .prose-dc ol { margin: 1rem 0; padding-left: 1.25rem; }
+.prose-dc ul { list-style: disc; } .prose-dc ol { list-style: decimal; }
+.prose-dc li { margin: .4rem 0; }
+.prose-dc strong { color: var(--color-paper); }
+.prose-dc blockquote { border-left: 2px solid var(--color-signal); padding-left: 1.25rem; font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--color-paper); }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333333;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555555;
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
