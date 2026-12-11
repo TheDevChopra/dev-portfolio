@@ -1,42 +1,57 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies, profile } from "@/content/profile";
+import { ArrowUpRight } from "lucide-react";
+import { work, profile } from "@/content/profile";
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return work.map((w) => ({ slug: w.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const c = caseStudies.find((x) => x.slug === slug);
-  return c ? { title: `${c.title}: case study`, description: c.summary, alternates: { canonical: `/work/${c.slug}` } } : {};
+  const w = work.find((x) => x.slug === slug);
+  return w ? { title: `${w.name}: ${w.kind}`, description: w.summary, alternates: { canonical: `/work/${w.slug}` } } : {};
 }
 
-export default async function Work({ params }: { params: Promise<{ slug: string }> }) {
+export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const c = caseStudies.find((x) => x.slug === slug);
-  if (!c) notFound();
-  const rows = [["The problem", c.problem], ["The insight", c.insight], ["What we built", c.solution], ["How", c.execution], ["Result", c.result]];
+  const w = work.find((x) => x.slug === slug);
+  if (!w) notFound();
+  const tone = w.tone === "blue" ? "bg-cobalt text-white" : w.tone === "ink" ? "bg-ink text-paper" : "bg-card text-ink border border-line";
+  const rows = [["The problem", w.problem], ["The approach", w.approach], ["What exists", w.built]];
   return (
-    <main className="mx-auto max-w-4xl px-6 pt-36 pb-24">
-      <Link href="/#work" className="text-sm text-mute hover:text-paper">← All work</Link>
-      <p className="mt-10 font-mono text-xs uppercase tracking-widest text-signal">{c.client}</p>
-      <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">{c.title}</h1>
-      <div className="mt-12 flex items-end gap-6 border-y border-line py-10">
-        <p className="font-serif text-7xl italic text-signal md:text-8xl">{c.metric.value}</p>
-        <p className="pb-3 text-mute">{c.metric.label}</p>
+    <main className="mx-auto max-w-5xl px-6 pt-36 pb-28">
+      <Link href="/#work" className="text-sm text-mute hover:text-ink">← All work</Link>
+      <div className={`mt-8 rounded-[32px] p-8 md:p-14 ${tone}`}>
+        <span className="rounded-full bg-white/10 px-3 py-1 text-xs opacity-80 ring-1 ring-current/10">{w.kind} · {w.year}</span>
+        <p className="mt-14 whitespace-pre-line font-serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[1]">{w.headline}</p>
+        <h1 className="mt-12 text-2xl font-semibold tracking-tight md:text-3xl">{w.name}</h1>
+        <p className="mt-2 max-w-2xl text-lg opacity-70">{w.summary}</p>
       </div>
-      <dl className="mt-6 divide-y divide-line">
+      <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-3xl border border-line bg-card p-6"><p className="text-sm text-mute">Role</p><p className="mt-2 font-medium">{w.role}</p></div>
+        <div className="rounded-3xl border border-line bg-card p-6"><p className="text-sm text-mute">Focus</p><p className="mt-2 font-medium">{w.tags.join(" · ")}</p></div>
+      </div>
+      <dl className="mt-10 divide-y divide-line border-y border-line">
         {rows.map(([k, v]) => (
-          <div key={k} className="grid gap-2 py-8 md:grid-cols-[200px_1fr]">
-            <dt className="font-mono text-xs uppercase tracking-widest text-mute">{k}</dt>
+          <div key={k} className="grid gap-2 py-9 md:grid-cols-[200px_1fr]">
+            <dt className="text-sm text-mute">{k}</dt>
             <dd className="text-lg leading-relaxed">{v}</dd>
           </div>
         ))}
       </dl>
-      <a href={profile.bookingUrl} className="mt-12 inline-block rounded-full bg-signal px-7 py-4 font-medium text-ink hover:bg-paper">
-        Want results like this? Book a call →
+      {w.links && (
+        <div className="mt-10 flex flex-wrap gap-3">
+          {w.links.map((l) => (
+            <a key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium hover:border-ink/30">
+              {l.label} <ArrowUpRight className="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      )}
+      <a href={profile.bookingUrl} className="mt-14 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-medium text-paper hover:bg-cobalt">
+        Need this for your startup? Book a call <ArrowUpRight className="h-4 w-4" />
       </a>
     </main>
   );

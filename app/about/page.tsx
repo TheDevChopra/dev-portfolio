@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { profile, faqs } from "@/content/profile";
+import { profile, faqs, experience, education, credentials } from "@/content/profile";
 
 export const metadata: Metadata = {
   title: "About Dev Chopra",
@@ -7,34 +7,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-/** The canonical "entity page". Search and answer engines should treat this as the answer to "who is Dev Chopra". */
+/** Canonical entity page: the answer to "who is Dev Chopra" for search and answer engines. */
 export default function About() {
   return (
-    <main className="mx-auto max-w-3xl px-6 pt-36 pb-24">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal">About</p>
-      <h1 className="mt-4 text-5xl font-semibold tracking-tight md:text-7xl">
-        Dev Chopra<span className="text-signal">.</span>
-      </h1>
-      <p className="mt-3 text-xl text-mute">{profile.role}</p>
-
+    <main className="mx-auto max-w-3xl px-6 pt-40 pb-28">
+      <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />About</p>
+      <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev <span className="font-serif font-normal italic text-cobalt">Chopra</span></h1>
+      <p className="mt-4 text-xl text-mute">{profile.roleLong}</p>
       <div className="prose-dc mt-12">
         <p><strong>{profile.oneLiner}</strong></p>
         <p>{profile.shortBio}</p>
-        {/* TODO: add 2–3 paragraphs of real story: background, how you got into growth, notable companies, what you believe. Specifics win. */}
-        <h2>What I work on</h2>
-        <ul>{profile.knowsAbout.map((k) => <li key={k}>{k}</li>)}</ul>
+        <h2>Experience</h2>
+        <ul>{experience.map((r) => <li key={r.company}><strong>{r.title}</strong>, {r.company} ({r.when}). {r.summary}</li>)}</ul>
+        <h2>Education</h2>
+        <ul>{education.map((e) => <li key={e.title}>{e.title}, {e.school} ({e.when})</li>)}</ul>
+        <h2>Recognition</h2>
+        <ul>{credentials.map((c) => <li key={c}>{c}</li>)}</ul>
         <h2>Quick facts</h2>
         <ul>
-          <li><strong>Name:</strong> {profile.name}</li>
-          <li><strong>Role:</strong> {profile.role}</li>
-          <li><strong>Based:</strong> {profile.location}</li>
-          <li><strong>Works with:</strong> Seed to Series B B2B SaaS and AI startups, primarily in the US</li>
+          <li><strong>Based in:</strong> {profile.location}. {profile.timezoneNote}.</li>
+          <li><strong>Works with:</strong> early-stage B2B SaaS and AI startups, primarily in the US</li>
           <li><strong>Contact:</strong> <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><strong>Elsewhere:</strong> <a href={profile.socials.linkedin} rel="me">LinkedIn</a> · <a href={profile.socials.x} rel="me">X</a> · <a href={profile.socials.github} rel="me">GitHub</a></li>
+          <li><strong>Elsewhere:</strong> <a href={profile.socials.linkedin} rel="me">LinkedIn</a> · <a href={profile.socials.github} rel="me">GitHub</a></li>
         </ul>
-        {faqs.slice(1).map((f) => (
-          <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>
-        ))}
+        {faqs.slice(1).map((f) => <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
       </div>
     </main>
   );

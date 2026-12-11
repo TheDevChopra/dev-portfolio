@@ -1,200 +1,303 @@
 /**
  * SINGLE SOURCE OF TRUTH for the site, SEO metadata, JSON-LD and llms.txt.
- * Every claim here is public and gets read by Google, ChatGPT, Perplexity, Gemini and Claude.
- * Rule: only publish facts you can back up. Lines marked TODO need your real data.
+ * Facts come from Dev's own résumé material (TheDevChopra/portfolio repo) and public GitHub.
+ * Rule: no metric appears here unless it can be shown to a buyer. Unverified numbers are left out.
  */
 
-export const SITE_URL = "https://dev-portfolio-nine-ashy.vercel.app"; // TODO: swap for devchopra.com once the domain is bought
+export const SITE_URL = "https://dev-portfolio-nine-ashy.vercel.app"; // TODO: point devchopra.life here when ready
 
 export const profile = {
   name: "Dev Chopra",
-  role: "Growth Engineer & GTM Strategist",
+  role: "Growth Marketing Engineer & GTM Engineer",
+  roleLong: "Growth Marketing Engineer · GTM Engineer · AI-Native Builder",
   oneLiner:
-    "Dev Chopra is a growth engineer and go-to-market strategist who helps B2B and AI startups build growth systems that combine marketing, product, engineering and AI.",
+    "Dev Chopra is a growth marketing engineer and GTM engineer who helps early-stage startups find their growth bottleneck and build the system that fixes it, across research, positioning, acquisition funnels and AI-native automation.",
   shortBio:
-    "I sit where marketing meets engineering. I diagnose where growth is stuck, then build what fixes it: positioning, funnels, lifecycle, AI-powered outbound and the analytics underneath, shipped as working systems rather than slide decks.",
-  location: "India · works with US teams in US hours", // TODO: confirm
-  email: "hello@devchopra.com", // TODO: real inbox
-  bookingUrl: "https://cal.com/devchopra/intro", // TODO: create a free Cal.com 30-min event
-  availability: "Taking on 2 new growth partnerships for Q1 2027",
+    "I work where marketing, product and engineering meet. I start with research and the funnel data, find the single loop that moves revenue, then build it myself: positioning, landing pages, onboarding, tracking and AI workflows. One person, no handoffs.",
+  tagline: ["Research", "Strategy", "Design", "Build", "Launch", "Growth"],
+  location: "Delhi, India",
+  timezoneNote: "Works remotely with US teams, overlapping US mornings",
+  email: "devchoprawork@gmail.com",
+  bookingUrl: `mailto:devchoprawork@gmail.com?subject=${encodeURIComponent("30-minute growth & GTM diagnostic")}`,
+  availability: "Open to remote growth partnerships with US startups",
   socials: {
-    linkedin: "https://www.linkedin.com/in/devchopra", // TODO: confirm handle
-    x: "https://x.com/devchopra", // TODO: confirm handle
+    linkedin: "https://www.linkedin.com/in/thedevchopra/",
     github: "https://github.com/TheDevChopra",
   },
   knowsAbout: [
     "Growth marketing",
     "Go-to-market strategy",
-    "Growth engineering",
-    "Product-led growth",
-    "B2B SaaS marketing",
-    "AI automation for marketing",
-    "Lifecycle marketing",
-    "Conversion rate optimization",
+    "GTM engineering",
     "Positioning and messaging",
+    "Customer discovery",
+    "Activation and onboarding",
+    "Conversion rate optimization",
+    "AI marketing automation",
+    "Agentic AI workflows",
+    "Product management",
     "Marketing analytics",
-    "Answer engine optimization",
   ],
 };
 
-export const pillars = [
+/** Facts a buyer can check. Shown as the proof strip. */
+export const proof = [
+  { value: "3+ yrs", label: "Owning growth, brand and GTM end to end" },
+  { value: "US", label: "Founder's-office PM at a Delaware AI startup" },
+  { value: "31", label: "Public repositories shipped on GitHub" },
+  { value: "800+", label: "Members in the marketers community I founded" },
+];
+
+export const capabilities = [
   {
-    k: "01",
-    title: "Marketing",
-    body: "Positioning, messaging and the content and channels that turn attention into pipeline.",
+    title: "GTM strategy & positioning",
+    body: "The right ICP, sharp positioning and a launch playbook that reaches repeatable traction.",
+    detail: ["Positioning & messaging", "ICP definition", "Competitive teardowns", "Launch execution"],
   },
   {
-    k: "02",
-    title: "Engineering",
-    body: "I build things myself: landing pages, product hooks, tracking and the data plumbing.",
+    title: "Research & customer discovery",
+    body: "Validate demand and find the real bottleneck before anyone builds or spends.",
+    detail: ["Discovery interviews", "PMF research", "Funnel & drop-off audits", "Churn analysis"],
   },
   {
-    k: "03",
-    title: "GTM",
-    body: "ICP, offer, pricing and motion design, so you know who to sell to and how.",
+    title: "AI & growth engineering",
+    body: "Automated lead pipelines, agentic marketing workflows and custom growth tools.",
+    detail: ["AI marketing workflows", "n8n & agent automation", "Enrichment pipelines", "Rapid prototypes"],
   },
   {
-    k: "04",
-    title: "AI",
-    body: "AI agents that do the repetitive work: research, outbound, content ops and reporting.",
+    title: "Conversion & experimentation",
+    body: "Landing pages, activation funnels and the tracking that turns traffic into revenue.",
+    detail: ["Landing page CRO", "Onboarding & activation", "GA4, Mixpanel, PostHog", "A/B testing"],
   },
 ];
 
 export const offers = [
   {
-    name: "Growth Diagnostic",
+    name: "Growth diagnostic",
     duration: "2 weeks",
     price: "From $3,500", // TODO: confirm pricing
     summary:
-      "A full teardown of your funnel, positioning and channels, delivered as a ranked list of the 10 highest-leverage bets with the plan to run them.",
-    includes: [
-      "Funnel + analytics audit",
-      "ICP & positioning review",
-      "Channel opportunity map",
-      "90-day growth roadmap",
-    ],
+      "A teardown of your funnel, positioning and channels, ending in a ranked list of the highest-leverage bets and the plan to run them.",
+    includes: ["Funnel & analytics audit", "ICP & positioning review", "Channel opportunity map", "90-day roadmap"],
   },
   {
-    name: "Growth Engine",
+    name: "Embedded growth lead",
     duration: "Monthly",
     price: "From $6,000 / mo", // TODO: confirm pricing
     summary:
-      "I join as your embedded growth lead: I run experiments every week, build the systems behind them and report on revenue, not vanity metrics.",
-    includes: [
-      "Weekly experiment cadence",
-      "Landing pages & lifecycle builds",
-      "AI outbound & content ops",
-      "Revenue-tied reporting",
-    ],
+      "I join as your fractional growth lead: weekly experiments, the systems behind them, and reporting tied to revenue rather than vanity metrics.",
+    includes: ["Weekly experiment cadence", "Pages, onboarding & lifecycle", "AI outbound & content ops", "Founder-level reporting"],
     featured: true,
   },
   {
-    name: "AI GTM Build",
+    name: "AI GTM build",
     duration: "4–6 weeks",
     price: "From $8,000", // TODO: confirm pricing
     summary:
-      "A one-time build of an AI-powered go-to-market machine: lead research, enrichment, personalised outreach and content agents, wired into your stack.",
-    includes: [
-      "Agent workflows on your data",
-      "CRM + enrichment integration",
-      "Playbooks your team can run",
-      "Handover & training",
-    ],
+      "A fixed-scope build of an AI-powered GTM engine: research, enrichment, personalised outreach and content workflows, wired into your stack.",
+    includes: ["Agent workflows on your data", "CRM & enrichment integration", "Playbooks your team can run", "Handover & training"],
   },
 ];
 
-export const process = [
+export const principles = [
+  { title: "Diagnose before prescribing", body: "Funnel audits, customer interviews and tracking data come before any tactic or line of code." },
+  { title: "Shortest path to traction", body: "Cut the noise down to the one acquisition or activation loop that moves the commercial needle." },
+  { title: "Instrument before claiming", body: "Analytics and conversion tracking go in first, so data settles arguments instead of opinions." },
+  { title: "One person, no handoffs", body: "Strategy, copy, design and code in one head. No lost context between teams." },
+];
+
+export type Role = { title: string; company: string; note?: string; where: string; when: string; summary: string };
+
+export const experience: Role[] = [
   {
-    step: "Diagnose",
-    body: "Look at the data, talk to customers, find the constraint. Most startups have one bottleneck, not ten.",
+    title: "AI Growth PM",
+    company: "AgriTech startup",
+    note: "Stealth · Freelance",
+    where: "Remote",
+    when: "May 2026 – Present",
+    summary: "GTM strategy, positioning and early demand validation for an AI-native agritech platform, including PMF research with farmers and ownership of the roadmap.",
   },
   {
-    step: "Build",
-    body: "Ship the fix as a system: a page, a flow, an agent, a dashboard. Live in days, not quarters.",
+    title: "Product Manager, Founder's Office",
+    company: "Veena Studio",
+    note: "Delaware, USA · Remote",
+    where: "Remote",
+    when: "Dec 2025 – Apr 2026",
+    summary: "Built the go-to-market strategy from scratch, ran customer discovery with musicians, repositioned messaging around real pain points, and A/B tested onboarding and activation funnels with weekly reporting to the founders.",
   },
   {
-    step: "Compound",
-    body: "Measure, keep what works, kill what doesn't, and write it down so the gains stack.",
+    title: "Chief Marketing Manager",
+    company: "Healing By Vanshika",
+    note: "Health-tech · New Delhi",
+    where: "On-site",
+    when: "Aug 2023 – Nov 2025",
+    summary: "Owned brand, content distribution and user acquisition end to end; overhauled onboarding from customer interviews and instrumented NPS and feedback loops to find churn drivers.",
+  },
+  {
+    title: "Social Media & Brand Manager",
+    company: "Venus Studio",
+    note: "Creative studio · Delhi",
+    where: "On-site",
+    when: "Jan 2023 – Aug 2023",
+    summary: "Built brand strategies and multi-channel content engines for several clients, with data-driven content experiments to grow organic reach and inbound leads.",
   },
 ];
 
-export type CaseStudy = {
+export const education = [
+  { title: "Product Management with Gen AI & Agentic AI", school: "BITSoM, BITS School of Management", when: "2025 – 2026" },
+  { title: "BCA, Cloud Computing & Cybersecurity", school: "UPES Online", when: "2024 – 2027" },
+];
+
+export const credentials = [
+  "Top 40 Startup Ideas, Indian Startup School",
+  "Founded an 800+ member marketers community",
+  "Won 4 online hackathons",
+  "Google Data Analytics Certificate",
+  "Google Cybersecurity Certificate",
+  "Class representative, 255+ student batch",
+];
+
+export const tools = ["HubSpot", "GA4", "Mixpanel", "PostHog", "Hotjar", "n8n", "Claude Code", "Cursor", "Figma", "Linear", "Notion", "Jira"];
+
+export const industries = [
+  "Fintech", "Health-tech", "B2B SaaS", "Consumer AI", "AgriTech", "Creative software", "EdTech", "D2C",
+  "Ecommerce", "Consumer social", "Hospitality", "Gig economy", "Gaming", "Dating", "Venture studio",
+];
+
+export type Work = {
   slug: string;
-  client: string;
-  title: string;
+  name: string;
+  kind: string; // honest status label
+  year: string;
+  headline: string;
   summary: string;
+  role: string;
   tags: string[];
-  metric: { value: string; label: string };
   problem: string;
-  insight: string;
-  solution: string;
-  execution: string;
-  result: string;
+  approach: string;
+  built: string;
+  links?: { label: string; href: string }[];
+  tone: "ink" | "blue" | "paper";
 };
 
-// TODO: Verify every number below. Unverifiable metrics hurt credibility with US buyers more than having no metrics.
-export const caseStudies: CaseStudy[] = [
+export const work: Work[] = [
   {
-    slug: "ai-ecommerce-ltv",
-    client: "AI eCommerce Growth",
-    title: "Predicting customer value from the first purchase",
-    summary: "An AI model that segments new buyers and triggers personalised lifecycle email.",
-    tags: ["Lifecycle", "AI", "Shopify"],
-    metric: { value: "+25%", label: "LTV for pilot brands" },
-    problem: "eCommerce brands struggle to predict customer lifetime value early enough to act on it.",
-    insight: "First-purchase data combined with early behavioural signals predicts 90-day LTV.",
-    solution: "Built a model that segments buyers and triggers personalised email flows by predicted value.",
-    execution: "Integrated with the Shopify API, processing 10k orders per day.",
-    result: "Increased LTV by 25% for pilot clients.",
+    slug: "tapqr",
+    name: "TapQR",
+    kind: "Live product · Self-initiated",
+    year: "2026",
+    headline: "Pay effortless.\nGrow limitlessly.",
+    summary: "NFC + QR payments and merchant reconciliation for small retailers, from research to a deployed client and server.",
+    role: "Product & GTM",
+    tags: ["Fintech", "GTM", "Product", "Full-stack"],
+    problem: "Small retail merchants juggle card terminals, printed QR stickers and paper ledgers, which creates daily accounting drag and settlement confusion.",
+    approach: "Mapped real counter workflows across local shops, then designed one tap-or-scan acceptance flow paired with real-time settlement tracking.",
+    built: "Product architecture, GTM plan, onboarding and published pricing for a deployed product with a separate frontend and backend.",
+    links: [
+      { label: "tapqr.live", href: "https://tapqr.live/" },
+      { label: "Frontend repo", href: "https://github.com/TheDevChopra/tapqr-platform" },
+    ],
+    tone: "ink",
   },
   {
-    slug: "narranova-labs",
-    client: "Narranova Labs",
-    title: "Taking an AI video platform from zero to first users",
-    summary: "Positioning, product and launch of a node-based AI media editor.",
-    tags: ["Zero → One", "Activation", "AI"],
-    metric: { value: "40%", label: "Week-1 retention" },
-    problem: "Existing AI video tools were fragmented and lacked a cohesive workflow.",
-    insight: "Creators need a DAW-like experience for AI generation, not just prompt boxes.",
-    solution: "A unified node-based editor for AI media generation.",
-    execution: "Next.js frontend, Python backend, custom node engine shipped in 3 weeks.",
-    result: "Onboarded the first 50 beta users with 40% week-1 retention.",
+    slug: "veena-studio",
+    name: "Veena Studio",
+    kind: "Full-time role · US startup",
+    year: "2025–26",
+    headline: "From feature list\nto pain point.",
+    summary: "Founder's-office PM at an AI music company: go-to-market from scratch, customer discovery and onboarding experiments.",
+    role: "Product Manager, Founder's Office",
+    tags: ["AI audio", "GTM", "Activation"],
+    problem: "An AI-powered DAW was being sold on a generic feature list, and new users were dropping off before reaching value.",
+    approach: "Interviewed musicians to find the core pain points, rebuilt messaging around them, and A/B tested onboarding and activation flows.",
+    built: "The initial go-to-market strategy, a cross-channel launch, redesigned activation funnels and a weekly funnel-health report for the founders.",
+    links: [{ label: "veena.studio", href: "https://veena.studio" }],
+    tone: "blue",
   },
   {
-    slug: "track-console",
-    client: "Track Console",
-    title: "A pro-grade audio editor that runs in the browser",
-    summary: "A performance-first interface built around how power users actually work.",
-    tags: ["Product", "Engineering"],
-    metric: { value: "3×", label: "Faster editing vs. competitors" },
-    problem: "Web-based audio editors suffer from latency and poor UX.",
-    insight: "Keybindings and spatial memory are critical for pro users.",
-    solution: "A canvas-based rendering engine for high-performance editing.",
-    execution: "React + WebGL, with interactions optimised to under 16ms.",
-    result: "Reduced editing time by 3× compared to competitors.",
+    slug: "build-archive",
+    name: "The Build Archive",
+    kind: "Public record · GitHub",
+    year: "2025–26",
+    headline: "31 repositories.\nOne pattern.",
+    summary: "A public trail of shipped products across fintech, creator tools, health and AI: proof of build velocity you can check.",
+    role: "Builder",
+    tags: ["Velocity", "Prototyping", "AI-native"],
+    problem: "Most growth people can describe an experiment; few can ship the page, the tool or the product behind it the same week.",
+    approach: "Build in public, in small scoped products, each testing one market hypothesis end to end.",
+    built: "31 public repositories including TapQR, CreatorOS, Inflio, tapbio, HireQuest AI, Silt research and Startup Graveyard.",
+    links: [{ label: "github.com/TheDevChopra", href: "https://github.com/TheDevChopra" }],
+    tone: "paper",
+  },
+  {
+    slug: "creator-economy",
+    name: "Inflio · tapbio · CreatorOS",
+    kind: "Experiments · Self-initiated",
+    year: "2026",
+    headline: "Three bets.\nOne market.",
+    summary: "Three products against the creator economy in three months: reverse influencer discovery, conversion-first link-in-bio and creator ops.",
+    role: "Founder & builder",
+    tags: ["Creator economy", "PMF", "Positioning"],
+    problem: "Brands find creators after they go viral, and creators' link-in-bio pages are built for looks rather than conversion.",
+    approach: "Ship one narrow product per hypothesis, compare the signal, and move on quickly instead of polishing a weak premise.",
+    built: "Inflio (reverse influencer discovery), tapbio (link-in-bio with conversion blocks) and CreatorOS (an influencer co-pilot).",
+    links: [
+      { label: "CreatorOS", href: "https://creatoros-olive.vercel.app" },
+      { label: "tapbio", href: "https://tapbio-ebon.vercel.app" },
+    ],
+    tone: "ink",
+  },
+  {
+    slug: "trippilot-ai",
+    name: "TripPilot AI",
+    kind: "Capstone · BITSoM",
+    year: "2026",
+    headline: "The agent everyone\ndemos. Shipped.",
+    summary: "An agentic trip planner built as the capstone of BITSoM's Product Management with Gen AI & Agentic AI programme.",
+    role: "Product & build",
+    tags: ["Agentic AI", "Product", "Coursework"],
+    problem: "Trip planning is the most demoed and least shipped agentic use case: the hard part is trust, not generation.",
+    approach: "Scope the agent around decisions a traveller will actually delegate, with a human in the loop where trust breaks.",
+    built: "A working capstone application, with the repository public on GitHub.",
+    links: [{ label: "Repository", href: "https://github.com/TheDevChopra/trippilotai" }],
+    tone: "blue",
+  },
+  {
+    slug: "buildwithdev",
+    name: "BuildWithDev",
+    kind: "Live · Build in public",
+    year: "2026",
+    headline: "Ship AI-native\nproducts faster.",
+    summary: "A public product lab and blog: AI-native tooling, growth templates and research, built in the open.",
+    role: "Founder & GTM engineer",
+    tags: ["Build in public", "Content", "AI tooling"],
+    problem: "Founders lose momentum in the gap between a validated idea and a launch-ready first version.",
+    approach: "A repeatable engine of reusable AI workflows, conversion-focused components and distribution playbooks.",
+    built: "A live product lab with published research posts, and the tooling used across the rest of this archive.",
+    links: [{ label: "buildwithdev", href: "https://buildwithdev.vercel.app" }],
+    tone: "paper",
   },
 ];
 
-/** FAQ: rendered on-page and as FAQPage schema. Written to be quoted verbatim by answer engines. */
+/** FAQ: rendered on-page and as FAQPage schema. Written to be quoted by answer engines. */
 export const faqs = [
   {
     q: "Who is Dev Chopra?",
-    a: "Dev Chopra is a growth engineer and go-to-market strategist. He helps B2B and AI startups grow by combining marketing, product, engineering and AI automation, and builds the growth systems himself instead of only advising.",
+    a: "Dev Chopra is a growth marketing engineer and GTM engineer based in Delhi, India, who works remotely with US startups. He has led growth, brand and go-to-market at startups since 2023, including as a founder's-office product manager at the US AI music company Veena Studio, and he builds the growth systems himself.",
   },
   {
     q: "What does Dev Chopra do?",
-    a: "Dev Chopra runs growth diagnostics, works as an embedded growth lead for startups, and builds AI-powered go-to-market systems: positioning, landing pages, lifecycle marketing, outbound automation and analytics.",
+    a: "He runs growth diagnostics, works as an embedded fractional growth lead, and builds AI-powered go-to-market systems: positioning, customer discovery, landing pages, onboarding and activation, analytics, and automated outbound and content workflows.",
   },
   {
     q: "Who should hire Dev Chopra?",
-    a: "Seed to Series B startups, especially B2B SaaS and AI companies in the US, that have a product people use but need a repeatable growth engine and can't yet justify a full growth team.",
+    a: "Early-stage startups, especially B2B SaaS and AI companies in the US, that have a product people use but no repeatable growth engine, and that need someone senior who can both plan and build.",
   },
   {
-    q: "How is a growth engineer different from a growth marketer?",
-    a: "A growth marketer plans campaigns; a growth engineer can also build what they need, including pages, product hooks, tracking, data pipelines and AI agents. That shortens the time from idea to live experiment from weeks to days.",
+    q: "What is a growth marketing engineer?",
+    a: "A growth marketer who can also engineer. Instead of writing briefs for designers and developers, a growth marketing engineer ships the landing page, onboarding change, tracking or AI workflow directly, which cuts the time from idea to live experiment from weeks to days.",
   },
   {
     q: "How do I work with Dev Chopra?",
-    a: "Book a 30-minute intro call. Engagements start with a 2-week Growth Diagnostic or go straight into a monthly Growth Engine partnership or a fixed-scope AI GTM build.",
+    a: "Email devchoprawork@gmail.com for a 30-minute growth and GTM diagnostic call. Work starts with a two-week diagnostic, an embedded monthly partnership, or a fixed-scope AI GTM build.",
   },
 ];

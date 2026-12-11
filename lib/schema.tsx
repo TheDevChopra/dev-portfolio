@@ -1,4 +1,4 @@
-import { SITE_URL, profile, faqs, offers } from "@/content/profile";
+import { SITE_URL, profile, faqs, offers, education, credentials } from "@/content/profile";
 
 export const personId = `${SITE_URL}/#person`;
 
@@ -12,6 +12,10 @@ export function personSchema() {
         name: profile.name,
         url: SITE_URL,
         jobTitle: profile.role,
+        email: `mailto:${profile.email}`,
+        homeLocation: { "@type": "Place", name: profile.location },
+        alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+        award: credentials,
         description: profile.oneLiner,
         knowsAbout: profile.knowsAbout,
         sameAs: Object.values(profile.socials),

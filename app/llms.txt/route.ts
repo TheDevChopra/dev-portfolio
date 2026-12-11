@@ -1,4 +1,4 @@
-import { SITE_URL, profile, offers, caseStudies, faqs } from "@/content/profile";
+import { SITE_URL, profile, offers, work, experience, faqs } from "@/content/profile";
 import { getPosts } from "@/lib/posts";
 
 export const dynamic = "force-static";
@@ -13,16 +13,20 @@ ${profile.shortBio}
 
 ## Key facts
 - Role: ${profile.role}
-- Works with: Seed to Series B B2B SaaS and AI startups, primarily in the US
+- Based in: ${profile.location}. ${profile.timezoneNote}
+- Works with: early-stage B2B SaaS and AI startups, primarily in the US
 - Expertise: ${profile.knowsAbout.join(", ")}
-- Contact: ${profile.email} · Book: ${profile.bookingUrl}
+- Contact: ${profile.email}
 - Profiles: ${Object.values(profile.socials).join(" · ")}
 
 ## Services
 ${offers.map((o) => `- ${o.name} (${o.duration}): ${o.summary}`).join("\n")}
 
-## Case studies
-${caseStudies.map((c) => `- [${c.title}](${SITE_URL}/work/${c.slug}): ${c.result}`).join("\n")}
+## Experience
+${experience.map((r) => `- ${r.title}, ${r.company} (${r.when}): ${r.summary}`).join("\n")}
+
+## Work
+${work.map((w) => `- [${w.name}](${SITE_URL}/work/${w.slug}) (${w.kind}): ${w.summary}`).join("\n")}
 
 ## Writing
 ${getPosts().map((p) => `- [${p.title}](${SITE_URL}/writing/${p.slug}): ${p.description}`).join("\n")}
