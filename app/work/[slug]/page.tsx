@@ -28,6 +28,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         <p className="mt-14 whitespace-pre-line font-serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[1]">{w.headline}</p>
         <h1 className="mt-12 text-2xl font-semibold tracking-tight md:text-3xl">{w.name}</h1>
         <p className="mt-2 max-w-2xl text-lg opacity-70">{w.summary}</p>
+        {w.metric && (
+          <p className="mt-10 flex items-end gap-4"><span className="text-6xl font-semibold tracking-[-0.04em] md:text-7xl">{w.metric.value}</span><span className="pb-2 opacity-70">{w.metric.label}</span></p>
+        )}
       </div>
       <div className="mt-10 grid gap-3 sm:grid-cols-2">
         <div className="rounded-3xl border border-line bg-card p-6"><p className="text-sm text-mute">Role</p><p className="mt-2 font-medium">{w.role}</p></div>

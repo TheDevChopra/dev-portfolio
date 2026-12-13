@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import {
-  profile, proof, capabilities, offers, principles, experience, education, credentials, tools, industries, work, faqs,
+  profile, proof, capabilities, offers, principles, experience, education, credentials, tools, industries, work, moreProjects, faqs,
 } from "@/content/profile";
 import { getPosts } from "@/lib/posts";
 import { JsonLd, faqSchema } from "@/lib/schema";
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4">
           {proof.map((p, i) => (
             <Reveal key={p.label} delay={i * 0.05} className="bg-card p-7 md:p-9">
-              <p className="text-[clamp(2.2rem,4vw,3.4rem)] font-semibold tracking-[-0.04em]">{p.value}</p>
+              <p className="whitespace-nowrap text-[clamp(1.9rem,3.4vw,3rem)] font-semibold tracking-[-0.04em]">{p.value}</p>
               <p className="mt-2 text-sm leading-snug text-mute">{p.label}</p>
             </Reveal>
           ))}
@@ -139,12 +139,33 @@ export default function Home() {
                     <p className="text-xl font-semibold tracking-tight">{w.name}</p>
                     <p className={`mt-1 text-sm leading-relaxed ${w.tone === "paper" ? "text-mute" : "text-white/65"}`}>{w.summary}</p>
                   </div>
-                  <p className={`text-sm ${w.tone === "paper" ? "text-mute" : "text-white/50"}`}>{w.year}</p>
+                  {w.metric ? (
+                    <div className="text-right">
+                      <p className="text-4xl font-semibold tracking-[-0.04em]">{w.metric.value}</p>
+                      <p className={`text-xs ${w.tone === "paper" ? "text-mute" : "text-white/60"}`}>{w.metric.label}</p>
+                    </div>
+                  ) : (
+                    <p className={`text-sm ${w.tone === "paper" ? "text-mute" : "text-white/50"}`}>{w.year}</p>
+                  )}
                 </div>
               </Link>
             </Reveal>
             );
           })}
+        </div>
+        <div className="mt-14">
+          <p className="text-sm text-mute">More builds</p>
+          <div className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {moreProjects.map((m) => (
+              <a key={m.name} href={m.href} className="group flex items-start justify-between gap-3 bg-card p-6 transition hover:bg-paper">
+                <span>
+                  <span className="block font-semibold tracking-tight group-hover:text-cobalt">{m.name}</span>
+                  <span className="mt-1 block text-sm text-mute">{m.note}</span>
+                </span>
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-mute group-hover:text-cobalt" />
+              </a>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -166,7 +187,7 @@ export default function Home() {
       </Section>
 
       {/* SERVICES */}
-      <Section id="services" label="Work together" title="Three ways in. One outcome: revenue.">
+      <Section id="services" label="Work together" title="Three ways in. One outcome: revenue." intro="Every engagement is scoped on a short call around your numbers.">
         <div className="grid gap-4 lg:grid-cols-3">
           {offers.map((o, i) => (
             <Reveal key={o.name} delay={i * 0.06}>
@@ -176,7 +197,6 @@ export default function Home() {
                   {o.featured && <span className="rounded-full bg-cobalt px-3 py-1 text-xs font-medium text-white">Most chosen</span>}
                 </div>
                 <h3 className="mt-8 text-2xl font-semibold tracking-tight">{o.name}</h3>
-                <p className={`mt-1 font-serif text-3xl italic ${o.featured ? "text-white" : "text-ink"}`}>{o.price}</p>
                 <p className={`mt-5 leading-relaxed ${o.featured ? "text-white/60" : "text-mute"}`}>{o.summary}</p>
                 <ul className="mt-6 space-y-3 text-[15px]">
                   {o.includes.map((x) => (
@@ -196,7 +216,7 @@ export default function Home() {
       </Section>
 
       {/* EXPERIENCE */}
-      <Section id="experience" label="Experience" title="Three years owning growth inside startups.">
+      <Section id="experience" label="Experience" title="Three years owning growth inside four startups.">
         <div className="divide-y divide-line border-y border-line">
           {experience.map((r, i) => (
             <Reveal key={r.company} delay={i * 0.04}>

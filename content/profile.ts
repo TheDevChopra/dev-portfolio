@@ -41,10 +41,14 @@ export const profile = {
 
 /** Facts a buyer can check. Shown as the proof strip. */
 export const proof = [
-  { value: "3+ yrs", label: "Owning growth, brand and GTM end to end" },
-  { value: "US", label: "Founder's-office PM at a Delaware AI startup" },
+  { value: "3+ yrs", label: "Owning growth, brand and GTM inside startups" },
+  { value: "4", label: "Startup roles, including a US founder's office" },
+  { value: "120+ hrs", label: "Saved per month for TapQR merchants" },
+  { value: "40+ hrs", label: "Automated every week at Narranova Labs" },
   { value: "31", label: "Public repositories shipped on GitHub" },
   { value: "800+", label: "Members in the marketers community I founded" },
+  { value: "17", label: "Industries worked across, fintech to AgriTech" },
+  { value: "Top 40", label: "Startup Ideas, Indian Startup School" },
 ];
 
 export const capabilities = [
@@ -74,7 +78,6 @@ export const offers = [
   {
     name: "Growth diagnostic",
     duration: "2 weeks",
-    price: "From $3,500", // TODO: confirm pricing
     summary:
       "A teardown of your funnel, positioning and channels, ending in a ranked list of the highest-leverage bets and the plan to run them.",
     includes: ["Funnel & analytics audit", "ICP & positioning review", "Channel opportunity map", "90-day roadmap"],
@@ -82,7 +85,6 @@ export const offers = [
   {
     name: "Embedded growth lead",
     duration: "Monthly",
-    price: "From $6,000 / mo", // TODO: confirm pricing
     summary:
       "I join as your fractional growth lead: weekly experiments, the systems behind them, and reporting tied to revenue rather than vanity metrics.",
     includes: ["Weekly experiment cadence", "Pages, onboarding & lifecycle", "AI outbound & content ops", "Founder-level reporting"],
@@ -91,7 +93,6 @@ export const offers = [
   {
     name: "AI GTM build",
     duration: "4–6 weeks",
-    price: "From $8,000", // TODO: confirm pricing
     summary:
       "A fixed-scope build of an AI-powered GTM engine: research, enrichment, personalised outreach and content workflows, wired into your stack.",
     includes: ["Agent workflows on your data", "CRM & enrichment integration", "Playbooks your team can run", "Handover & training"],
@@ -159,8 +160,8 @@ export const credentials = [
 export const tools = ["HubSpot", "GA4", "Mixpanel", "PostHog", "Hotjar", "n8n", "Claude Code", "Cursor", "Figma", "Linear", "Notion", "Jira"];
 
 export const industries = [
-  "Fintech", "Health-tech", "B2B SaaS", "Consumer AI", "AgriTech", "Creative software", "EdTech", "D2C",
-  "Ecommerce", "Consumer social", "Hospitality", "Gig economy", "Gaming", "Dating", "Venture studio",
+  "Fintech", "Health-tech", "SaaS", "Consumer AI", "AgriTech", "Marketing agency", "Venture studio", "EdTech", "D2C brands",
+  "Dating", "Consumer tech", "B2B SaaS", "Ecommerce", "Gaming", "Consumer social", "Gig economy", "Hospitality",
 ];
 
 export type Work = {
@@ -175,6 +176,7 @@ export type Work = {
   problem: string;
   approach: string;
   built: string;
+  metric?: { value: string; label: string };
   links?: { label: string; href: string }[];
   tone: "ink" | "blue" | "paper";
 };
@@ -191,7 +193,8 @@ export const work: Work[] = [
     tags: ["Fintech", "GTM", "Product", "Full-stack"],
     problem: "Small retail merchants juggle card terminals, printed QR stickers and paper ledgers, which creates daily accounting drag and settlement confusion.",
     approach: "Mapped real counter workflows across local shops, then designed one tap-or-scan acceptance flow paired with real-time settlement tracking.",
-    built: "Product architecture, GTM plan, onboarding and published pricing for a deployed product with a separate frontend and backend.",
+    built: "Product architecture, GTM plan, onboarding and published pricing (₹199 once, ₹99 a month) for a deployed product with a separate frontend and backend. Consolidating acceptance and daily reconciliation saves merchants 120+ operational hours a month.",
+    metric: { value: "120+ hrs", label: "saved per month for merchants" },
     links: [
       { label: "tapqr.live", href: "https://tapqr.live/" },
       { label: "Frontend repo", href: "https://github.com/TheDevChopra/tapqr-platform" },
@@ -224,8 +227,24 @@ export const work: Work[] = [
     tags: ["Velocity", "Prototyping", "AI-native"],
     problem: "Most growth people can describe an experiment; few can ship the page, the tool or the product behind it the same week.",
     approach: "Build in public, in small scoped products, each testing one market hypothesis end to end.",
+    metric: { value: "31", label: "public repositories" },
     built: "31 public repositories including TapQR, CreatorOS, Inflio, tapbio, HireQuest AI, Silt research and Startup Graveyard.",
     links: [{ label: "github.com/TheDevChopra", href: "https://github.com/TheDevChopra" }],
+    tone: "paper",
+  },
+  {
+    slug: "narranova-labs",
+    name: "Narranova Labs",
+    kind: "Automation · Client work",
+    year: "2026",
+    headline: "Operate at\nlightspeed.",
+    summary: "Autonomous AI growth workflows and operational pipelines that replaced manual data entry and slow handoffs.",
+    role: "Growth & Automation Engineer",
+    tags: ["AI workflows", "Automation", "Pipelines"],
+    problem: "Manual data entry, scattered tools and disjointed handoffs were slowing lead response and burning team hours.",
+    approach: "Engineered AI-driven pipelines connecting communication channels, CRM and data stores so inbound work is processed automatically.",
+    built: "End-to-end autonomous operational pipelines and AI agent workflows that save the team 40+ hours every week.",
+    metric: { value: "40+ hrs", label: "automated every week" },
     tone: "paper",
   },
   {
@@ -278,11 +297,24 @@ export const work: Work[] = [
   },
 ];
 
+
+/** Smaller builds, linked to their live versions or repositories. */
+export const moreProjects = [
+  { name: "Silt Research", note: "PMF + ICP research experience", href: "https://silt-research.vercel.app" },
+  { name: "HireQuest AI", note: "AI hiring tool", href: "https://hirequest-ai.vercel.app" },
+  { name: "Nivaari Research", note: "Women's wellness research site", href: "https://nivaariresearch.vercel.app" },
+  { name: "Startup Graveyard", note: "How funded startups failed", href: "https://github.com/TheDevChopra/Startup-Graveyard" },
+  { name: "Inflio", note: "Reverse influencer discovery", href: "https://inflio-tau.vercel.app" },
+  { name: "Temply", note: "Free template exchange", href: "https://github.com/TheDevChopra/temply" },
+  { name: "Oxym Store", note: "Ecommerce storefront", href: "https://oxym-store.vercel.app" },
+  { name: "Roommate OS", note: "Shared-living organiser", href: "https://roommate-os-eta.vercel.app" },
+];
+
 /** FAQ: rendered on-page and as FAQPage schema. Written to be quoted by answer engines. */
 export const faqs = [
   {
     q: "Who is Dev Chopra?",
-    a: "Dev Chopra is a growth marketing engineer and GTM engineer based in Delhi, India, who works remotely with US startups. He has led growth, brand and go-to-market at startups since 2023, including as a founder's-office product manager at the US AI music company Veena Studio, and he builds the growth systems himself.",
+    a: "Dev Chopra is a growth marketing engineer and GTM engineer based in Delhi, India, who works remotely with US startups. He has led growth, brand and go-to-market at four startups since 2023, including as a founder's-office product manager at the US AI music company Veena Studio. He builds the growth systems himself: his automation work at Narranova Labs saves 40+ hours a week, and TapQR saves merchants 120+ hours a month.",
   },
   {
     q: "What does Dev Chopra do?",
