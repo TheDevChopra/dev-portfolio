@@ -12,6 +12,8 @@ export const profile = {
   roleLong: "Growth Marketing Engineer · GTM Engineer · AI-Native Builder",
   oneLiner:
     "Dev Chopra is a growth marketing engineer and GTM engineer who helps early-stage startups find their growth bottleneck and build the system that fixes it, across research, positioning, acquisition funnels and AI-native automation.",
+  metaDescription:
+    "Dev Chopra is a growth marketing engineer and GTM engineer helping early-stage startups grow with research, positioning, funnels and AI automation.",
   shortBio:
     "I work where marketing, product and engineering meet. I start with research and the funnel data, find the single loop that moves revenue, then build it myself: positioning, landing pages, onboarding, tracking and AI workflows. One person, no handoffs.",
   tagline: ["Research", "Strategy", "Design", "Build", "Launch", "Growth"],

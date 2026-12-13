@@ -15,11 +15,11 @@ const title = `${profile.name}: ${profile.role}`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s · ${profile.name}` },
-  description: profile.oneLiner,
+  description: profile.metaDescription,
   authors: [{ name: profile.name, url: SITE_URL }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: SITE_URL, siteName: profile.name, title, description: profile.oneLiner },
-  twitter: { card: "summary_large_image", title, description: profile.oneLiner },
+  openGraph: { type: "website", url: SITE_URL, siteName: profile.name, title, description: profile.metaDescription },
+  twitter: { card: "summary_large_image", title, description: profile.metaDescription },
   robots: { index: true, follow: true },
 };
 

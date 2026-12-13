@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const w = work.find((x) => x.slug === slug);
-  return w ? { title: `${w.name}: ${w.kind}`, description: w.summary, alternates: { canonical: `/work/${w.slug}` } } : {};
+  return w ? { title: w.name, description: w.summary, alternates: { canonical: `/work/${w.slug}` } } : {};
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {

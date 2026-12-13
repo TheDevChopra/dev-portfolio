@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug);
   return p
-    ? { title: p.title, description: p.description, alternates: { canonical: `/writing/${p.slug}` },
+    ? { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/writing/${p.slug}` },
         openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, authors: [profile.name] } }
     : {};
 }

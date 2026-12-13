@@ -3,7 +3,7 @@ import { profile, faqs, experience, education, credentials } from "@/content/pro
 
 export const metadata: Metadata = {
   title: "About Dev Chopra",
-  description: profile.oneLiner,
+  description: profile.metaDescription,
   alternates: { canonical: "/about" },
 };
 
