@@ -10,7 +10,7 @@ export function GET() {
       <title>${esc(d.title)}</title>
       <link>${SITE_URL}${docUrl(d)}</link>
       <guid isPermaLink="true">${SITE_URL}${docUrl(d)}</guid>
-      <pubDate>${new Date(`${d.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <pubDate>${new Date(d.published).toUTCString()}</pubDate>
       <category>${esc(KINDS.find((k) => k.kind === d.kind)?.singular ?? "")}</category>
       <description>${esc(d.description)}</description>
     </item>`).join("");

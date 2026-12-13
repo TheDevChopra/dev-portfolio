@@ -8,7 +8,7 @@ export function DocList({ docs, showKind = false }: { docs: Doc[]; showKind?: bo
       {docs.map((d) => (
         <Link key={docUrl(d)} href={docUrl(d)} className="group grid gap-3 py-8 md:grid-cols-[170px_1fr_auto] md:gap-10">
           <div className="text-sm text-mute">
-            <time dateTime={d.date}>{d.dateLabel}</time>
+            <time dateTime={d.published}>{d.dateLabel}</time>
             <p className="mt-1">{d.minutes} min read</p>
           </div>
           <div>
