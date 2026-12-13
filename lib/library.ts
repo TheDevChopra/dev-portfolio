@@ -24,6 +24,8 @@ export type Doc = {
   title: string;
   description: string;
   date: string; // ISO yyyy-mm-dd
+  /** Full publish time, ISO 8601 with offset (falls back to midnight UTC on `date`). */
+  published: string;
   dateLabel: string;
   category: string;
   status: string;
@@ -40,6 +42,15 @@ export type Doc = {
 const ROOT = path.join(process.cwd(), "content/library");
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
+/** A frontmatter date with a time ("2026-12-12T09:40:00+05:30") → exact ISO instant, else null. */
+function toInstant(v: unknown): string | null {
+  if (v instanceof Date) return v.getUTCHours() || v.getUTCMinutes() ? v.toISOString() : null;
+  const s = String(v ?? "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null;
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? null : s;
+}
+
 function toISO(v: unknown): string {
   if (v instanceof Date) return v.toISOString().slice(0, 10);
   const s = String(v ?? "").trim();
@@ -48,7 +59,8 @@ function toISO(v: unknown): string {
   if (m && MONTHS.includes(m[1])) return `${m[2]}-${String(MONTHS.indexOf(m[1]) + 1).padStart(2, "0")}-01`;
   return "2026-01-01";
 }
-const label = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const label = (iso: string, exact: boolean) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { ...(exact ? { day: "numeric" } : {}), month: "long", year: "numeric", timeZone: "UTC" });
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 type Raw = { kind: Kind; file: string; data: Record<string, unknown>; body: string };
@@ -107,7 +119,10 @@ export function getLibrary(): Doc[] {
     });
     const html = md.parse(body, { async: false }) as string;
     const abstract = body.match(/##\s+Abstract\s*\n+([\s\S]*?)(?=\n##\s)/)?.[1]?.trim().replace(/\s+/g, " ");
-    const date = toISO(r.data.publication_date ?? r.data.date);
+    const rawDate = r.data.publication_date ?? r.data.date;
+    const instant = toInstant(rawDate);
+    const date = toISO(rawDate);
+    const exactDay = instant !== null || /^\d{4}-\d{2}-\d{2}/.test(String(rawDate ?? "")) || rawDate instanceof Date;
     const rt = readingTime(body);
     const tags = Array.isArray(r.data.tags) ? (r.data.tags as string[]) : [];
     const related = [
@@ -121,7 +136,8 @@ export function getLibrary(): Doc[] {
       title: String(r.data.title ?? slug),
       description: String(r.data.seo_description ?? r.data.description ?? ""),
       date,
-      dateLabel: label(date),
+      published: instant ?? `${date}T00:00:00Z`,
+      dateLabel: label(date, exactDay && r.kind === "blog"),
       category: String(r.data.category ?? (r.kind === "blog" ? "Growth and GTM" : "")),
       status: String(r.data.status ?? ""),
       tags,
@@ -133,7 +149,7 @@ export function getLibrary(): Doc[] {
       abstract,
       seoTitle: String(r.data.seo_title ?? r.data.title ?? slug),
     };
-  }).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  }).sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime() || a.id.localeCompare(b.id));
   return cache;
 }
 

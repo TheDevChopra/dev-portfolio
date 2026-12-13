@@ -25,7 +25,7 @@ export async function docMetadata(kind: Kind, params: Promise<{ slug: string }>)
     alternates: { canonical: docUrl(d) },
     authors: [{ name: profile.name, url: SITE_URL }],
     keywords: d.tags,
-    openGraph: { type: "article", title: d.title, description: d.description, publishedTime: d.date, authors: [profile.name], tags: d.tags, url: docUrl(d) },
+    openGraph: { type: "article", title: d.title, description: d.description, publishedTime: d.published, authors: [profile.name], tags: d.tags, url: docUrl(d) },
     twitter: { card: "summary_large_image", title: d.title, description: d.description },
   };
 }
@@ -51,8 +51,8 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
             headline: d.title,
             description: d.description,
             abstract: d.abstract,
-            datePublished: d.date,
-            dateModified: d.date,
+            datePublished: d.published,
+            dateModified: d.published,
             wordCount: d.words,
             timeRequired: `PT${d.minutes}M`,
             keywords: d.tags.join(", "),
@@ -90,7 +90,7 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
           <h1 className="mt-6 max-w-4xl text-balance text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{d.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">{d.description}</p>
           <p className="mt-8 text-sm text-mute">
-            By <Link href="/about" rel="author" className="text-ink hover:text-cobalt">{profile.name}</Link> · <time dateTime={d.date}>{d.dateLabel}</time> · {d.minutes} min read
+            By <Link href="/about" rel="author" className="text-ink hover:text-cobalt">{profile.name}</Link> · <time dateTime={d.published}>{d.dateLabel}</time> · {d.minutes} min read
           </p>
         </div>
       </header>

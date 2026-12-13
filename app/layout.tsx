@@ -7,6 +7,8 @@ import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Footer } from "@/components/Footer";
+import { Analytics } from "@/components/Analytics";
+import { analytics } from "@/content/analytics";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -22,7 +24,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "Dev Chopra: library" }] } },
   openGraph: { type: "website", url: SITE_URL, siteName: profile.name, title, description: profile.metaDescription },
   twitter: { card: "summary_large_image", title, description: profile.metaDescription },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  verification: {
+    ...(analytics.googleVerification ? { google: analytics.googleVerification } : {}),
+    ...(analytics.bingVerification ? { other: { "msvalidate.01": analytics.bingVerification } } : {}),
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -35,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Nav />
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
