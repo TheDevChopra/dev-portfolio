@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, caseStudies } from "@/content/profile";
-import { getPosts } from "@/lib/posts";
+import { SITE_URL, work } from "@/content/profile";
+import { KINDS, docUrl, getLibrary } from "@/lib/library";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date().toISOString().slice(0, 10);
   return [
-    { url: SITE_URL, priority: 1 },
-    { url: `${SITE_URL}/about`, priority: 0.9 },
-    { url: `${SITE_URL}/writing`, priority: 0.8 },
-    ...caseStudies.map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, priority: 0.7 })),
-    ...getPosts().map((p) => ({ url: `${SITE_URL}/writing/${p.slug}`, lastModified: p.date, priority: 0.6 })),
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/writing`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...KINDS.map((k) => ({ url: `${SITE_URL}/${k.kind}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...work.map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: now, priority: 0.6 })),
+    ...getLibrary().map((d) => ({ url: `${SITE_URL}${docUrl(d)}`, lastModified: d.date, priority: d.kind === "research" ? 0.7 : 0.6 })),
   ];
 }

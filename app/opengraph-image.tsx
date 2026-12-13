@@ -8,13 +8,13 @@ export const contentType = "image/png";
 export default function OG() {
   return new ImageResponse(
     (
-      <div style={{ background: "#0a0a0a", color: "#f4f1ea", width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80 }}>
-        <div style={{ fontSize: 28, color: "#8a8780" }}>{profile.name}</div>
+      <div style={{ background: "#f6f5f1", color: "#0c0c0d", width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80 }}>
+        <div style={{ fontSize: 34, fontStyle: "italic", color: "#6d6c68" }}>Introducing</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 128, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }}>Growth,</div>
-          <div style={{ fontSize: 128, fontStyle: "italic", color: "#d4ff3a", lineHeight: 1.1 }}>engineered.</div>
+          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -6, lineHeight: 1 }}>Dev Chopra.</div>
+          <div style={{ fontSize: 56, fontStyle: "italic", color: "#2b44ff", lineHeight: 1.3 }}>The whole growth team, in one person.</div>
         </div>
-        <div style={{ fontSize: 30, color: "#8a8780" }}>{`${profile.role} · Marketing × GTM × Engineering × AI`}</div>
+        <div style={{ fontSize: 30, color: "#6d6c68" }}>{`${profile.role}`}</div>
       </div>
     ),
     size,

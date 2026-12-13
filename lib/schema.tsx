@@ -1,4 +1,4 @@
-import { SITE_URL, profile, faqs, offers } from "@/content/profile";
+import { SITE_URL, profile, faqs, education, credentials, experience } from "@/content/profile";
 
 export const personId = `${SITE_URL}/#person`;
 
@@ -12,26 +12,14 @@ export function personSchema() {
         name: profile.name,
         url: SITE_URL,
         jobTitle: profile.role,
+        worksFor: experience.filter((r) => r.current).map((r) => ({ "@type": "Organization", name: r.company })),
+        email: `mailto:${profile.email}`,
+        homeLocation: { "@type": "Place", name: profile.location },
+        alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+        award: credentials,
         description: profile.oneLiner,
         knowsAbout: profile.knowsAbout,
         sameAs: Object.values(profile.socials),
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": `${SITE_URL}/#service`,
-        name: `${profile.name}: Growth Partner`,
-        url: SITE_URL,
-        founder: { "@id": personId },
-        areaServed: "US",
-        description: profile.shortBio,
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Growth services",
-          itemListElement: offers.map((o) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: o.name, description: o.summary },
-          })),
-        },
       },
       {
         "@type": "WebSite",

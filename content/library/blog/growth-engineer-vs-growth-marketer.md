@@ -1,5 +1,5 @@
 ---
-title: "Growth engineer vs. growth marketer: what early-stage startups actually need"
+title: "Growth engineer vs. growth marketer: who to hire first"
 description: "Why the best early growth hires can both plan the experiment and build it, and how to tell which one your startup needs."
 date: 2026-12-10
 tags: [growth, gtm, hiring]
