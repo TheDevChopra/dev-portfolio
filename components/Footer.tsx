@@ -13,7 +13,10 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm text-white/60">
             <a href={`mailto:${profile.email}`} className="hover:text-white">{profile.email}</a>
             <a href={profile.socials.linkedin} rel="me" className="hover:text-white">LinkedIn</a>
-            <Link href="/writing" className="hover:text-white">Writing</Link>
+            <Link href="/research" className="hover:text-white">Research</Link>
+            <Link href="/articles" className="hover:text-white">Articles</Link>
+            <Link href="/case-studies" className="hover:text-white">Case studies</Link>
+            <Link href="/blog" className="hover:text-white">Blog</Link>
             <a href={profile.socials.github} rel="me" className="hover:text-white">GitHub</a>
             <Link href="/about" className="hover:text-white">About</Link>
             <a href="/llms.txt" className="hover:text-white">llms.txt</a>

@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowDown, Plus } from "lucide-react";
 import {
   profile, pitch, specs, proof, audiences, experience, industries, work, moreProjects, faqs,
 } from "@/content/profile";
-import { getPosts } from "@/lib/posts";
+import { getLibrary, docUrl, KINDS } from "@/lib/library";
 import { JsonLd, faqSchema } from "@/lib/schema";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
@@ -26,7 +26,8 @@ const toneCls = {
 } as const;
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
+  const library = getLibrary();
+  const posts = [...library.filter((d) => d.kind === "research").slice(0, 1), ...library.filter((d) => d.kind === "articles").slice(0, 2)];
   const current = experience.find((r) => r.current);
 
   return (
@@ -241,20 +242,28 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* WRITING */}
-      {posts.length > 0 && (
-        <Section label="Writing" title="Notes from the build.">
-          <div className="grid gap-4 md:grid-cols-3">
-            {posts.map((p) => (
-              <Link key={p.slug} href={`/writing/${p.slug}`} className="group rounded-3xl border border-line bg-card p-8 transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]">
-                <p className="text-sm text-mute">{p.date}</p>
-                <h3 className="mt-5 text-xl font-semibold leading-snug tracking-tight group-hover:text-cobalt">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-mute">{p.description}</p>
+      {/* LIBRARY */}
+      <Section id="library" label="Library" title={<>The thinking <span className="font-serif font-normal italic text-mute">behind the work.</span></>} intro={`${library.length} research papers, articles, case studies and notes. Sourced, dated and labelled for what they are.`}>
+        <div className="grid gap-4 md:grid-cols-3">
+          {posts.map((p, i) => (
+            <Reveal key={docUrl(p)} delay={i * 0.06}>
+              <Link href={docUrl(p)} className={`group flex h-full flex-col justify-between rounded-3xl p-8 transition hover:-translate-y-1 ${i === 0 ? "bg-ink text-paper" : "border border-line bg-card hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]"}`}>
+                <p className={`text-xs ${i === 0 ? "text-white/50" : "text-mute"}`}>{KINDS.find((k) => k.kind === p.kind)?.singular} · {p.minutes} min read</p>
+                <h3 className={`mt-8 text-2xl font-semibold leading-snug tracking-tight ${i === 0 ? "" : "group-hover:text-cobalt"}`}>{p.title}</h3>
+                <p className={`mt-3 text-[15px] leading-relaxed ${i === 0 ? "text-white/60" : "text-mute"}`}>{p.description}</p>
               </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap gap-2">
+          {KINDS.map((k) => (
+            <Link key={k.kind} href={`/${k.kind}`} className="rounded-full bg-card px-4 py-2 text-sm ring-1 ring-line transition hover:ring-ink/30">
+              {k.label} <span className="text-mute">· {library.filter((d) => d.kind === k.kind).length}</span>
+            </Link>
+          ))}
+          <Link href="/writing" className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm text-paper transition hover:bg-cobalt">Open the library <ArrowUpRight className="h-4 w-4" /></Link>
+        </div>
+      </Section>
 
       {/* FAQ */}
       <Section id="faq" label="FAQ" title="Questions about the product.">

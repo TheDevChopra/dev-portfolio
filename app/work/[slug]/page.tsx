@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { work, profile } from "@/content/profile";
+import { getDoc } from "@/lib/library";
 
 export function generateStaticParams() {
   return work.map((w) => ({ slug: w.slug }));
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const w = work.find((x) => x.slug === slug);
-  return w ? { title: w.name, description: w.summary, alternates: { canonical: `/work/${w.slug}` } } : {};
+  return w ? { title: `${w.name} · project overview`, description: w.summary, alternates: { canonical: `/work/${w.slug}` } } : {};
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,6 +45,18 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           </div>
         ))}
       </dl>
+      {(() => {
+        const cs = getDoc("case-studies", w.slug === "creator-economy" ? "creator-economy-thread" : w.slug);
+        return cs ? (
+          <Link href={`/case-studies/${cs.slug}`} className="mt-12 flex items-center justify-between gap-6 rounded-3xl bg-ink p-8 text-paper transition hover:bg-cobalt">
+            <span>
+              <span className="block text-sm text-white/60">Full case study · {cs.minutes} min read</span>
+              <span className="mt-2 block text-xl font-semibold tracking-tight">{cs.title}</span>
+            </span>
+            <ArrowUpRight className="h-6 w-6 shrink-0" />
+          </Link>
+        ) : null;
+      })()}
       {w.links && (
         <div className="mt-10 flex flex-wrap gap-3">
           {w.links.map((l) => (

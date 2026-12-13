@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s · ${profile.name}` },
   description: profile.metaDescription,
   authors: [{ name: profile.name, url: SITE_URL }],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "Dev Chopra: library" }] } },
   openGraph: { type: "website", url: SITE_URL, siteName: profile.name, title, description: profile.metaDescription },
   twitter: { card: "summary_large_image", title, description: profile.metaDescription },
   robots: { index: true, follow: true },

@@ -5,7 +5,11 @@
  * The site pitches Dev Chopra as a product: one person, the whole growth function.
  */
 
-export const SITE_URL = "https://dev-portfolio-nine-ashy.vercel.app"; // TODO: point devchopra.life here when ready
+/** Canonical origin. On Vercel this follows the project's production domain automatically. */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://devchopra.life")
+).replace(/\/$/, "");
 
 export const profile = {
   name: "Dev Chopra",
