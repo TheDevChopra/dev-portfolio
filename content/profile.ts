@@ -1,27 +1,28 @@
 /**
  * SINGLE SOURCE OF TRUTH for the site, SEO metadata, JSON-LD and llms.txt.
- * Facts come from Dev's own résumé material (TheDevChopra/portfolio repo) and public GitHub.
- * Rule: no metric appears here unless it can be shown to a buyer. Unverified numbers are left out.
+ * Facts come from Dev's LinkedIn profile (exported Dec 2026), his résumé repo (TheDevChopra/portfolio) and public GitHub.
+ * Rules: no pricing, no service menus. No metric appears unless Dev can show it to a buyer.
+ * The site pitches Dev Chopra as a product: one person, the whole growth function.
  */
 
 export const SITE_URL = "https://dev-portfolio-nine-ashy.vercel.app"; // TODO: point devchopra.life here when ready
 
 export const profile = {
   name: "Dev Chopra",
-  role: "Growth Marketing Engineer & GTM Engineer",
-  roleLong: "Growth Marketing Engineer · GTM Engineer · AI-Native Builder",
+  role: "Head of Growth & GTM Engineer",
+  roleLong: "Head of Growth · GTM Engineer · AI-native product builder",
   oneLiner:
-    "Dev Chopra is a growth marketing engineer and GTM engineer who helps early-stage startups find their growth bottleneck and build the system that fixes it, across research, positioning, acquisition funnels and AI-native automation.",
+    "Dev Chopra is a growth and go-to-market operator who works across product, marketing, design and AI. He is Head of Growth at Veena, a US AI music company, and has driven growth for US and Indian startups since 2022.",
   metaDescription:
-    "Dev Chopra is a growth marketing engineer and GTM engineer helping early-stage startups grow with research, positioning, funnels and AI automation.",
+    "Dev Chopra is Head of Growth at Veena and a GTM engineer: product, marketing, design and AI in one person, available to any team that needs to grow.",
   shortBio:
-    "I work where marketing, product and engineering meet. I start with research and the funnel data, find the single loop that moves revenue, then build it myself: positioning, landing pages, onboarding, tracking and AI workflows. One person, no handoffs.",
+    "I don't wait for perfect ideas. I build. I take messy, unclear ideas and turn them into something people can actually use, then get it in front of the right people. Product, growth, design and AI, end to end.",
   tagline: ["Research", "Strategy", "Design", "Build", "Launch", "Growth"],
   location: "Delhi, India",
   timezoneNote: "Works remotely with US teams, overlapping US mornings",
   email: "devchoprawork@gmail.com",
-  bookingUrl: `mailto:devchoprawork@gmail.com?subject=${encodeURIComponent("30-minute growth & GTM diagnostic")}`,
-  availability: "Open to remote growth partnerships with US startups",
+  bookingUrl: `mailto:devchoprawork@gmail.com?subject=${encodeURIComponent("Getting Dev on the team")}`,
+  availability: "Available now, remote, worldwide",
   socials: {
     linkedin: "https://www.linkedin.com/in/thedevchopra/",
     github: "https://github.com/TheDevChopra",
@@ -30,140 +31,209 @@ export const profile = {
     "Growth marketing",
     "Go-to-market strategy",
     "GTM engineering",
+    "Product management",
+    "Product-market fit research",
     "Positioning and messaging",
-    "Customer discovery",
-    "Activation and onboarding",
-    "Conversion rate optimization",
+    "Social media marketing",
+    "Brand strategy",
+    "UX design",
     "AI marketing automation",
     "Agentic AI workflows",
-    "Product management",
-    "Marketing analytics",
   ],
 };
 
-/** Facts a buyer can check. Shown as the proof strip. */
+/** The product pitch. Dev Chopra, presented like a product launch. */
+export const pitch = {
+  eyebrow: "Introducing",
+  headline: "Dev Chopra.",
+  subhead: "The whole growth team, in one person.",
+  intro:
+    "Most teams hire a marketer, a PM, a designer and a developer, then lose weeks in the handoffs between them. Dev Chopra ships as one unit: he researches the market, finds the position, designs the flow, builds it and takes it to users. Available to any founder or team that needs to grow.",
+  statement:
+    "Simple in theory. Hard in practice. Take a messy, unclear idea and turn it into something people actually use, then make sure they find it.",
+};
+
+/** What the product does. Written as abilities, not a service menu. */
+export const features = [
+  {
+    name: "Finds the real problem",
+    body: "Starts with users, not tactics. PMF research on Product Hunt and Reddit, customer interviews and funnel data, until the actual bottleneck is obvious.",
+    proof: "125+ signups from PMF research for an AI dating product",
+  },
+  {
+    name: "Tells a sharper story",
+    body: "Positioning, ICP and messaging rebuilt around real pain points, then carried through brand, content and social.",
+    proof: "Social strategy for 6 brands at once at Brandmeld",
+  },
+  {
+    name: "Builds what it needs",
+    body: "Designs the flow and ships it: websites, onboarding, product improvements, automations and AI workflows. No brief, no handoff, no waiting.",
+    proof: "31 public repositories · 30+ AI product sprint",
+  },
+  {
+    name: "Runs the growth engine",
+    body: "Works directly with founders on day-to-day growth and operations, across product, tech, AI, sales and marketing teams.",
+    proof: "Helped a US startup grow 10% month over month",
+  },
+];
+
+/** Tech specs. Every line is checkable. */
+export const specs: { group: string; rows: [string, string][] }[] = [
+  {
+    group: "Performance",
+    rows: [
+      ["Growth rate", "10% month over month, as GTM consultant to a San Francisco startup"],
+      ["Demand validation", "125+ signups from PMF research for an AI dating product"],
+      ["Automation output", "40+ hours a week automated at Narranova Labs"],
+      ["Time saved for users", "120+ hours a month for TapQR merchants"],
+    ],
+  },
+  {
+    group: "Experience",
+    rows: [
+      ["In market since", "June 2022 · 4+ years"],
+      ["Companies", "6, three of them in the US"],
+      ["US companies", "Veena (Delaware) · Stealth startup (San Francisco) · Jam Studio (Washington)"],
+      ["Clients run at once", "6 brands at Brandmeld"],
+      ["Industries", "17, from fintech and health-tech to AI audio, dating and AgriTech"],
+    ],
+  },
+  {
+    group: "Build",
+    rows: [
+      ["Public repositories", "31 on GitHub"],
+      ["Current sprint", "30+ AI products, shipped fast to learn what works"],
+      ["Stack", "Claude Code, Cursor, n8n, Figma, HubSpot, GA4, Mixpanel, PostHog, Hotjar, Linear, Notion, Jira"],
+    ],
+  },
+  {
+    group: "Training",
+    rows: [
+      ["BITSoM", "Product Management with Gen AI & Agentic AI · 2025–26"],
+      ["UPES", "Bachelor's, Computer Programming · 2024–27"],
+      ["Google", "UX Design · Data Analytics · Cybersecurity foundations"],
+    ],
+  },
+  {
+    group: "Recognition",
+    rows: [
+      ["Indian Startup School", "Top 40 startup ideas"],
+      ["Community", "Founded an 800+ member marketers community"],
+      ["Hackathons", "4 won online"],
+    ],
+  },
+  {
+    group: "Compatibility",
+    rows: [
+      ["Works with", "Pre-seed to growth-stage startups, founders, product and marketing teams"],
+      ["Time zones", "Based in Delhi, overlapping US mornings"],
+      ["Mode", "Remote, worldwide"],
+    ],
+  },
+];
+
+/** Headline numbers for the proof band. */
 export const proof = [
-  { value: "3+ yrs", label: "Owning growth, brand and GTM inside startups" },
-  { value: "4", label: "Startup roles, including a US founder's office" },
-  { value: "120+ hrs", label: "Saved per month for TapQR merchants" },
-  { value: "40+ hrs", label: "Automated every week at Narranova Labs" },
-  { value: "31", label: "Public repositories shipped on GitHub" },
-  { value: "800+", label: "Members in the marketers community I founded" },
-  { value: "17", label: "Industries worked across, fintech to AgriTech" },
-  { value: "Top 40", label: "Startup Ideas, Indian Startup School" },
+  { value: "10%", label: "Month-over-month growth, US startup" },
+  { value: "125+", label: "Signups from PMF research" },
+  { value: "4+ yrs", label: "In growth, since 2022" },
+  { value: "6", label: "Companies, 3 of them in the US" },
+  { value: "6", label: "Brands run at once at Brandmeld" },
+  { value: "31", label: "Public repositories shipped" },
+  { value: "800+", label: "Marketers in his community" },
+  { value: "Top 40", label: "Indian Startup School" },
 ];
 
-export const capabilities = [
-  {
-    title: "GTM strategy & positioning",
-    body: "The right ICP, sharp positioning and a launch playbook that reaches repeatable traction.",
-    detail: ["Positioning & messaging", "ICP definition", "Competitive teardowns", "Launch execution"],
-  },
-  {
-    title: "Research & customer discovery",
-    body: "Validate demand and find the real bottleneck before anyone builds or spends.",
-    detail: ["Discovery interviews", "PMF research", "Funnel & drop-off audits", "Churn analysis"],
-  },
-  {
-    title: "AI & growth engineering",
-    body: "Automated lead pipelines, agentic marketing workflows and custom growth tools.",
-    detail: ["AI marketing workflows", "n8n & agent automation", "Enrichment pipelines", "Rapid prototypes"],
-  },
-  {
-    title: "Conversion & experimentation",
-    body: "Landing pages, activation funnels and the tracking that turns traffic into revenue.",
-    detail: ["Landing page CRO", "Onboarding & activation", "GA4, Mixpanel, PostHog", "A/B testing"],
-  },
+/** Who it is for. "Available for everyone." */
+export const audiences = [
+  { who: "Founders", why: "who need growth before they can afford a growth team." },
+  { who: "Startups", why: "with a product people use but no repeatable way to get more of them." },
+  { who: "Product teams", why: "that ship features but can't make them land." },
+  { who: "Marketing teams", why: "that have ideas but no one to build them." },
 ];
 
-export const offers = [
-  {
-    name: "Growth diagnostic",
-    duration: "2 weeks",
-    summary:
-      "A teardown of your funnel, positioning and channels, ending in a ranked list of the highest-leverage bets and the plan to run them.",
-    includes: ["Funnel & analytics audit", "ICP & positioning review", "Channel opportunity map", "90-day roadmap"],
-  },
-  {
-    name: "Embedded growth lead",
-    duration: "Monthly",
-    summary:
-      "I join as your fractional growth lead: weekly experiments, the systems behind them, and reporting tied to revenue rather than vanity metrics.",
-    includes: ["Weekly experiment cadence", "Pages, onboarding & lifecycle", "AI outbound & content ops", "Founder-level reporting"],
-    featured: true,
-  },
-  {
-    name: "AI GTM build",
-    duration: "4–6 weeks",
-    summary:
-      "A fixed-scope build of an AI-powered GTM engine: research, enrichment, personalised outreach and content workflows, wired into your stack.",
-    includes: ["Agent workflows on your data", "CRM & enrichment integration", "Playbooks your team can run", "Handover & training"],
-  },
-];
+export type Role = { title: string; company: string; note?: string; where: string; when: string; summary: string; current?: boolean };
 
-export const principles = [
-  { title: "Diagnose before prescribing", body: "Funnel audits, customer interviews and tracking data come before any tactic or line of code." },
-  { title: "Shortest path to traction", body: "Cut the noise down to the one acquisition or activation loop that moves the commercial needle." },
-  { title: "Instrument before claiming", body: "Analytics and conversion tracking go in first, so data settles arguments instead of opinions." },
-  { title: "One person, no handoffs", body: "Strategy, copy, design and code in one head. No lost context between teams." },
-];
-
-export type Role = { title: string; company: string; note?: string; where: string; when: string; summary: string };
-
+/** Release notes: career, newest first. From LinkedIn. */
 export const experience: Role[] = [
   {
-    title: "AI Growth PM",
-    company: "AgriTech startup",
-    note: "Stealth · Freelance",
+    title: "Head of Growth",
+    company: "Veena",
+    note: "AI music · United States",
     where: "Remote",
-    when: "May 2026 – Present",
-    summary: "GTM strategy, positioning and early demand validation for an AI-native agritech platform, including PMF research with farmers and ownership of the roadmap.",
+    when: "Nov 2026 – Present",
+    summary: "Leads growth for Veena, \"your personal music producer\", an AI music company in the US.",
+    current: true,
   },
   {
-    title: "Product Manager, Founder's Office",
-    company: "Veena Studio",
-    note: "Delaware, USA · Remote",
+    title: "GTM Consultant",
+    company: "Stealth startup",
+    note: "San Francisco Bay Area",
+    where: "Remote",
+    when: "May 2026 – Nov 2026",
+    summary: "Worked directly with the founder on day-to-day operations, growth and strategy, managing teams across product, tech, AI, sales and marketing, and helped the company grow 10% month over month. Earlier, on an AI dating product built against swipe culture, ran PMF research on Product Hunt and Reddit that brought 125+ signups.",
+  },
+  {
+    title: "Founder's Office, Product Management",
+    company: "Veena",
+    note: "Delaware, United States",
     where: "Remote",
     when: "Dec 2025 – Apr 2026",
-    summary: "Built the go-to-market strategy from scratch, ran customer discovery with musicians, repositioned messaging around real pain points, and A/B tested onboarding and activation funnels with weekly reporting to the founders.",
+    summary: "Built the complete social media marketing strategy, helped design the product's UI and UX, made significant product improvements, started a new product from scratch, and led PMF research and ICP creation.",
+  },
+  {
+    title: "Social Media Marketing Manager",
+    company: "Brandmeld",
+    note: "Kolkata, India",
+    where: "Remote",
+    when: "Jan 2024 – Feb 2026",
+    summary: "Ran social media strategy and execution for 6 clients across industries: content calendars, reels, performance reports and creative briefs, and the link between design, copy and client teams. Drove follower growth, engagement and campaign results for each brand.",
   },
   {
     title: "Chief Marketing Manager",
     company: "Healing By Vanshika",
-    note: "Health-tech · New Delhi",
+    note: "Health · New Delhi",
     where: "On-site",
-    when: "Aug 2023 – Nov 2025",
-    summary: "Owned brand, content distribution and user acquisition end to end; overhauled onboarding from customer interviews and instrumented NPS and feedback loops to find churn drivers.",
+    when: "Oct 2022 – Nov 2025",
+    summary: "Built the entire online presence from scratch, including website, brand identity and tone of voice, then ran client acquisition campaigns, nutrition content, community, conversion tracking, eBooks and influencer collaborations.",
   },
   {
     title: "Social Media & Brand Manager",
     company: "Venus Studio",
     note: "Creative studio · Delhi",
     where: "On-site",
-    when: "Jan 2023 – Aug 2023",
-    summary: "Built brand strategies and multi-channel content engines for several clients, with data-driven content experiments to grow organic reach and inbound leads.",
+    when: "Jul 2023 – Feb 2024",
+    summary: "Built and ran the studio's website, set brand strategy and visual direction, led the editorial and creative team on mood boards and shot plans, and worked on large-scale event shoots and influencer campaigns.",
+  },
+  {
+    title: "Content Intern",
+    company: "Jam Studio",
+    note: "Washington, United States",
+    where: "Remote",
+    when: "Jun 2022 – Jun 2023",
+    summary: "Digital storytelling and content repurposing for a US music and content studio. Version 1.0.",
   },
 ];
 
 export const education = [
   { title: "Product Management with Gen AI & Agentic AI", school: "BITSoM, BITS School of Management", when: "2025 – 2026" },
-  { title: "BCA, Cloud Computing & Cybersecurity", school: "UPES Online", when: "2024 – 2027" },
+  { title: "Bachelor's, Computer Programming", school: "UPES", when: "2024 – 2027" },
 ];
 
 export const credentials = [
   "Top 40 Startup Ideas, Indian Startup School",
   "Founded an 800+ member marketers community",
   "Won 4 online hackathons",
-  "Google Data Analytics Certificate",
-  "Google Cybersecurity Certificate",
-  "Class representative, 255+ student batch",
+  "Google Foundations of UX Design",
+  "Google Data Analytics: Foundations",
+  "Google Foundations of Cybersecurity",
 ];
 
-export const tools = ["HubSpot", "GA4", "Mixpanel", "PostHog", "Hotjar", "n8n", "Claude Code", "Cursor", "Figma", "Linear", "Notion", "Jira"];
+export const tools = ["Claude Code", "Cursor", "n8n", "Figma", "HubSpot", "GA4", "Mixpanel", "PostHog", "Hotjar", "Linear", "Notion", "Jira"];
 
 export const industries = [
-  "Fintech", "Health-tech", "SaaS", "Consumer AI", "AgriTech", "Marketing agency", "Venture studio", "EdTech", "D2C brands",
-  "Dating", "Consumer tech", "B2B SaaS", "Ecommerce", "Gaming", "Consumer social", "Gig economy", "Hospitality",
+  "AI audio", "Dating", "Fintech", "Health-tech", "SaaS", "Consumer AI", "AgriTech", "Marketing agency", "Venture studio",
+  "EdTech", "D2C brands", "Consumer tech", "B2B SaaS", "Ecommerce", "Gaming", "Consumer social", "Hospitality",
 ];
 
 export type Work = {
@@ -195,7 +265,7 @@ export const work: Work[] = [
     tags: ["Fintech", "GTM", "Product", "Full-stack"],
     problem: "Small retail merchants juggle card terminals, printed QR stickers and paper ledgers, which creates daily accounting drag and settlement confusion.",
     approach: "Mapped real counter workflows across local shops, then designed one tap-or-scan acceptance flow paired with real-time settlement tracking.",
-    built: "Product architecture, GTM plan, onboarding and published pricing (₹199 once, ₹99 a month) for a deployed product with a separate frontend and backend. Consolidating acceptance and daily reconciliation saves merchants 120+ operational hours a month.",
+    built: "Product architecture, GTM plan and onboarding for a deployed product with a separate frontend and backend. Consolidating acceptance and daily reconciliation saves merchants 120+ operational hours a month.",
     metric: { value: "120+ hrs", label: "saved per month for merchants" },
     links: [
       { label: "tapqr.live", href: "https://tapqr.live/" },
@@ -316,22 +386,22 @@ export const moreProjects = [
 export const faqs = [
   {
     q: "Who is Dev Chopra?",
-    a: "Dev Chopra is a growth marketing engineer and GTM engineer based in Delhi, India, who works remotely with US startups. He has led growth, brand and go-to-market at four startups since 2023, including as a founder's-office product manager at the US AI music company Veena Studio. He builds the growth systems himself: his automation work at Narranova Labs saves 40+ hours a week, and TapQR saves merchants 120+ hours a month.",
+    a: "Dev Chopra is a growth and go-to-market operator based in Delhi, India, who works across product, marketing, design and AI. He is Head of Growth at Veena, a US AI music company, and before that was a GTM consultant to a San Francisco startup, where he helped the company grow 10% month over month. He has worked in growth since 2022.",
   },
   {
     q: "What does Dev Chopra do?",
-    a: "He runs growth diagnostics, works as an embedded fractional growth lead, and builds AI-powered go-to-market systems: positioning, customer discovery, landing pages, onboarding and activation, analytics, and automated outbound and content workflows.",
+    a: "He takes unclear ideas and turns them into products people use, then gets them in front of the right people: PMF research, positioning, social and content, UX, onboarding, product improvements, automation and AI workflows. He works end to end, so there are no handoffs between strategy and execution.",
   },
   {
-    q: "Who should hire Dev Chopra?",
-    a: "Early-stage startups, especially B2B SaaS and AI companies in the US, that have a product people use but no repeatable growth engine, and that need someone senior who can both plan and build.",
+    q: "What results has Dev Chopra delivered?",
+    a: "10% month-over-month growth as GTM consultant to a San Francisco startup; 125+ signups from PMF research for an AI dating product; social media for 6 brands at once at Brandmeld; 40+ hours a week of work automated at Narranova Labs; and 120+ hours a month saved for TapQR merchants. He has shipped 31 public repositories.",
   },
   {
-    q: "What is a growth marketing engineer?",
-    a: "A growth marketer who can also engineer. Instead of writing briefs for designers and developers, a growth marketing engineer ships the landing page, onboarding change, tracking or AI workflow directly, which cuts the time from idea to live experiment from weeks to days.",
+    q: "Who is Dev Chopra for?",
+    a: "Anyone who needs to grow: founders without a growth team, startups with a product but no repeatable acquisition, product teams whose launches don't land, and marketing teams that need someone who can build. He works remotely, worldwide, overlapping US mornings.",
   },
   {
-    q: "How do I work with Dev Chopra?",
-    a: "Email devchoprawork@gmail.com for a 30-minute growth and GTM diagnostic call. Work starts with a two-week diagnostic, an embedded monthly partnership, or a fixed-scope AI GTM build.",
+    q: "How do I contact Dev Chopra?",
+    a: "Email devchoprawork@gmail.com or message him on LinkedIn at linkedin.com/in/thedevchopra.",
   },
 ];

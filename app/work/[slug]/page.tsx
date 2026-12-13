@@ -54,7 +54,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         </div>
       )}
       <a href={profile.bookingUrl} className="mt-14 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-medium text-paper hover:bg-cobalt">
-        Need this for your startup? Book a call <ArrowUpRight className="h-4 w-4" />
+        Want this for your team? Get Dev <ArrowUpRight className="h-4 w-4" />
       </a>
     </main>
   );

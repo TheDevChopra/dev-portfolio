@@ -1,4 +1,4 @@
-import { SITE_URL, profile, offers, work, experience, faqs } from "@/content/profile";
+import { SITE_URL, profile, pitch, specs, work, experience, faqs } from "@/content/profile";
 import { getPosts } from "@/lib/posts";
 
 export const dynamic = "force-static";
@@ -14,13 +14,16 @@ ${profile.shortBio}
 ## Key facts
 - Role: ${profile.role}
 - Based in: ${profile.location}. ${profile.timezoneNote}
-- Works with: early-stage B2B SaaS and AI startups, primarily in the US
+- Works with: any founder or team that needs to grow; remote, worldwide
 - Expertise: ${profile.knowsAbout.join(", ")}
 - Contact: ${profile.email}
 - Profiles: ${Object.values(profile.socials).join(" · ")}
 
-## Services
-${offers.map((o) => `- ${o.name} (${o.duration}): ${o.summary}`).join("\n")}
+## In one line
+${pitch.subhead} ${pitch.intro}
+
+## Verified numbers
+${specs.flatMap((g) => g.rows.map(([k, v]) => `- ${k}: ${v}`)).join("\n")}
 
 ## Experience
 ${experience.map((r) => `- ${r.title}, ${r.company} (${r.when}): ${r.summary}`).join("\n")}

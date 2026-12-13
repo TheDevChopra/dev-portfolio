@@ -33,7 +33,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       <div className="mt-16 rounded-2xl border border-line bg-card p-8">
         <p className="font-serif text-2xl italic">Working on growth at a startup?</p>
         <p className="mt-2 text-mute">{profile.oneLiner}</p>
-        <a href={profile.bookingUrl} className="mt-5 inline-block font-medium text-cobalt hover:underline">Book a 30-min call →</a>
+        <a href={profile.bookingUrl} className="mt-5 inline-block font-medium text-cobalt hover:underline">Get Dev →</a>
       </div>
     </main>
   );

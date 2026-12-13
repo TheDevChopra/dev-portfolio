@@ -4,6 +4,8 @@ import "./globals.css";
 import { SITE_URL, profile } from "@/content/profile";
 import { JsonLd, personSchema } from "@/lib/schema";
 import { Nav } from "@/components/Nav";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Footer } from "@/components/Footer";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -28,6 +30,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${geist.variable} ${mono.variable} ${serif.variable} font-sans antialiased`}>
         <JsonLd data={personSchema()} />
+        <SmoothScroll />
+        <ScrollProgress />
         <Nav />
         {children}
         <Footer />

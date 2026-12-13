@@ -18,7 +18,7 @@ export default function About() {
         <p><strong>{profile.oneLiner}</strong></p>
         <p>{profile.shortBio}</p>
         <h2>Experience</h2>
-        <ul>{experience.map((r) => <li key={r.company}><strong>{r.title}</strong>, {r.company} ({r.when}). {r.summary}</li>)}</ul>
+        <ul>{experience.map((r) => <li key={`${r.company}-${r.when}`}><strong>{r.title}</strong>, {r.company} ({r.when}). {r.summary}</li>)}</ul>
         <h2>Education</h2>
         <ul>{education.map((e) => <li key={e.title}>{e.title}, {e.school} ({e.when})</li>)}</ul>
         <h2>Recognition</h2>
@@ -26,7 +26,7 @@ export default function About() {
         <h2>Quick facts</h2>
         <ul>
           <li><strong>Based in:</strong> {profile.location}. {profile.timezoneNote}.</li>
-          <li><strong>Works with:</strong> early-stage B2B SaaS and AI startups, primarily in the US</li>
+          <li><strong>Works with:</strong> any founder or team that needs to grow, remote and worldwide</li>
           <li><strong>Contact:</strong> <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><strong>Elsewhere:</strong> <a href={profile.socials.linkedin} rel="me">LinkedIn</a> · <a href={profile.socials.github} rel="me">GitHub</a></li>
         </ul>

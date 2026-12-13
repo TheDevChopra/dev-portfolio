@@ -1,13 +1,23 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Plus } from "lucide-react";
 import {
-  profile, proof, capabilities, offers, principles, experience, education, credentials, tools, industries, work, moreProjects, faqs,
+  profile, pitch, specs, proof, audiences, experience, industries, work, moreProjects, faqs,
 } from "@/content/profile";
 import { getPosts } from "@/lib/posts";
 import { JsonLd, faqSchema } from "@/lib/schema";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
-import { GrowthLoop } from "@/components/GrowthLoop";
+import { FactsLabel } from "@/components/FactsLabel";
+import { HeroScene } from "@/components/three/HeroScene";
+import { CountUp } from "@/components/motion/CountUp";
+import { WordReveal } from "@/components/motion/WordReveal";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Tilt } from "@/components/motion/Tilt";
+import { FeatureScroller } from "@/components/sections/FeatureScroller";
+import { GrowthCurve } from "@/components/sections/GrowthCurve";
+import { ProductFilm } from "@/components/sections/ProductFilm";
+import { Timeline } from "@/components/sections/Timeline";
+import { WorkCover } from "@/components/art/WorkCover";
 
 const toneCls = {
   ink: "bg-ink text-paper",
@@ -17,15 +27,17 @@ const toneCls = {
 
 export default function Home() {
   const posts = getPosts().slice(0, 3);
+  const current = experience.find((r) => r.current);
 
   return (
     <main>
       <JsonLd data={faqSchema()} />
 
-      {/* HERO */}
+      {/* HERO: the launch */}
       <section className="relative overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pt-36 pb-20 md:pt-44 lg:grid-cols-[1.15fr_1fr]">
+        <div className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-cobalt/10 blur-[120px]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-6 pt-32 pb-16 md:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] text-mute shadow-sm">
@@ -37,44 +49,49 @@ export default function Home() {
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 className="mt-8 text-[clamp(3.2rem,8vw,6.6rem)] font-semibold leading-[0.93] tracking-[-0.05em]">
-                Growth,
-                <br />
-                <span className="font-serif font-normal italic tracking-[-0.02em] text-cobalt">engineered.</span>
+              <p className="mt-8 font-serif text-2xl italic text-mute md:text-3xl">{pitch.eyebrow}</p>
+              <h1 className="mt-1 text-[clamp(3.6rem,10vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
+                {pitch.headline}
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute md:text-xl">
-                I&apos;m <span className="font-medium text-ink">Dev Chopra</span>, a growth marketing engineer for early-stage
-                startups. I find the one loop that moves revenue, then build it myself: positioning, funnels, onboarding,
-                tracking and AI workflows.
+              <p className="mt-7 text-[clamp(1.5rem,2.6vw,2.1rem)] font-medium leading-tight tracking-[-0.02em]">
+                The whole growth team,{" "}
+                <span className="font-serif font-normal italic text-cobalt">in one person.</span>
               </p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">{pitch.intro}</p>
             </Reveal>
             <Reveal delay={0.2}>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-paper transition hover:bg-cobalt">
-                  Book a 30-min diagnostic
-                  <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <Link href="#work" className="rounded-full border border-line bg-card px-6 py-3.5 font-medium transition hover:border-ink/30">
-                  See the work
+                <Magnetic>
+                  <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-paper transition hover:bg-cobalt">
+                    Get Dev
+                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </Magnetic>
+                <Link href="#specs" className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3.5 font-medium transition hover:border-ink/30">
+                  See the specs <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
                 </Link>
               </div>
+              {current && (
+                <p className="mt-8 text-sm text-mute">
+                  Currently shipping as <span className="text-ink">{current.title}</span> at{" "}
+                  <span className="text-ink">{current.company}</span>, {current.note}.
+                </p>
+              )}
             </Reveal>
           </div>
-          <Reveal delay={0.15} className="flex justify-center lg:justify-end">
-            <GrowthLoop />
-          </Reveal>
+          <div className="relative -mx-6 -mt-4 h-[340px] sm:h-[440px] lg:mx-0 lg:-mr-10 lg:mt-0 lg:h-[640px]">
+            <HeroScene />
+          </div>
         </div>
 
         {/* industries ticker */}
         <div className="relative border-y border-line bg-card/60 py-5">
-          <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-            <div className="ticker flex shrink-0 gap-12 pr-12 text-[15px] text-mute">
+          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+            <div className="ticker flex shrink-0 gap-10 whitespace-nowrap pr-10 text-[15px] text-mute">
               {[...industries, ...industries].map((x, i) => (
-                <span key={i} className="flex items-center gap-12 whitespace-nowrap">
-                  {x}<span className="text-ink/20">✦</span>
-                </span>
+                <span key={i} className="flex items-center gap-10">{x}<span className="h-1 w-1 rounded-full bg-ink/20" /></span>
               ))}
             </div>
           </div>
@@ -83,78 +100,96 @@ export default function Home() {
 
       {/* PROOF */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-line bg-line md:grid-cols-4">
           {proof.map((p, i) => (
-            <Reveal key={p.label} delay={i * 0.05} className="bg-card p-7 md:p-9">
-              <p className="whitespace-nowrap text-[clamp(1.9rem,3.4vw,3rem)] font-semibold tracking-[-0.04em]">{p.value}</p>
-              <p className="mt-2 text-sm leading-snug text-mute">{p.label}</p>
+            <Reveal key={p.label} delay={(i % 4) * 0.05} className="bg-card p-7 md:p-8">
+              <CountUp value={p.value} className="block whitespace-nowrap text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.045em] tabular-nums" />
+              <p className="mt-3 text-sm leading-snug text-mute">{p.label}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* POSITIONING */}
-      <Section
-        label="Why me"
-        title={<>Most startups don&apos;t have a marketing problem. <span className="font-serif font-normal italic text-mute">They have a growth system problem.</span></>}
-      >
-        <div className="grid gap-4 md:grid-cols-3">
+      {/* WHAT IS IT */}
+      <Section id="overview" label="What it is" title={<>Not an agency. Not a consultant. <span className="font-serif font-normal italic text-mute">A product.</span></>}>
+        <div className="grid items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
+          <WordReveal
+            text="Simple in theory. Hard in practice. Take a *messy, unclear idea* and turn it into something people *actually use,* then make sure they find it."
+            className="font-serif text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.12] tracking-[-0.01em]"
+          />
+          <Reveal className="flex justify-center">
+            <FactsLabel />
+          </Reveal>
+        </div>
+        <div className="mt-16 grid gap-4 md:grid-cols-3">
           {[
-            ["Agencies run campaigns", "Then they leave, and the learning leaves with them."],
-            ["Consultants hand over decks", "Someone still has to build every recommendation."],
-            ["Senior hires take months", "And a full-time US growth lead costs well into six figures."],
+            ["Product", "Designs the flow, improves the product, and starts new ones from scratch."],
+            ["Growth", "Finds the users, tells the story, and runs the engine week after week."],
+            ["AI", "Builds automations and agent workflows so the engine runs faster than the team."],
           ].map(([h, b], i) => (
             <Reveal key={h} delay={i * 0.06} className="rounded-3xl border border-line bg-card p-8">
-              <p className="text-lg font-semibold tracking-tight">{h}</p>
+              <p className="font-mono text-xs text-cobalt">0{i + 1}</p>
+              <p className="mt-6 text-2xl font-semibold tracking-tight">{h}</p>
               <p className="mt-2 leading-relaxed text-mute">{b}</p>
             </Reveal>
           ))}
         </div>
-        <Reveal delay={0.15}>
-          <p className="mt-14 max-w-3xl font-serif text-3xl leading-[1.2] md:text-[40px]">
-            I do all three: the strategy, the build and the weekly rhythm, as <em className="text-cobalt">one person who answers for the result.</em>
-          </p>
-        </Reveal>
       </Section>
 
-      {/* WORK */}
-      <Section id="work" label="Selected work" title="Things I've researched, positioned and shipped." intro="Every project is labelled for what it is: a role, a live product, a capstone or an experiment.">
+      {/* FEATURES: pinned scrollytelling */}
+      <FeatureScroller />
+
+      {/* PERFORMANCE: compounding chart */}
+      <GrowthCurve />
+
+      {/* THE FILM */}
+      <ProductFilm />
+
+      {/* IN THE FIELD */}
+      <Section id="work" label="In the field" title="Where it's been deployed." intro="Products, roles and experiments, each labelled for what it is.">
         <div className="grid gap-4 md:grid-cols-2">
           {work.map((w, i) => {
             const wide = i === 0 || (i === work.length - 1 && i % 2 === 1);
             return (
-            <Reveal key={w.slug} delay={(i % 2) * 0.06} className={wide ? "md:col-span-2" : ""}>
-              <Link href={`/work/${w.slug}`} className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-8 transition duration-500 hover:-translate-y-1 md:p-10 ${toneCls[w.tone]} ${wide ? "min-h-[420px]" : "min-h-[380px]"}`}>
-                <div className="flex items-start justify-between gap-4">
-                  <span className={`rounded-full px-3 py-1 text-xs ${w.tone === "paper" ? "bg-paper text-mute" : "bg-white/10 text-white/80"}`}>{w.kind}</span>
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition group-hover:rotate-45 ${w.tone === "paper" ? "bg-ink text-paper" : "bg-white text-ink"}`}>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <p className={`my-10 whitespace-pre-line font-serif leading-[1.02] tracking-[-0.01em] ${wide ? "text-[clamp(2.6rem,6vw,5rem)]" : "text-[clamp(2.2rem,4vw,3.2rem)]"}`}>
-                  {w.headline}
-                </p>
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="max-w-md">
-                    <p className="text-xl font-semibold tracking-tight">{w.name}</p>
-                    <p className={`mt-1 text-sm leading-relaxed ${w.tone === "paper" ? "text-mute" : "text-white/65"}`}>{w.summary}</p>
-                  </div>
-                  {w.metric ? (
-                    <div className="text-right">
-                      <p className="text-4xl font-semibold tracking-[-0.04em]">{w.metric.value}</p>
-                      <p className={`text-xs ${w.tone === "paper" ? "text-mute" : "text-white/60"}`}>{w.metric.label}</p>
+              <Reveal key={w.slug} delay={(i % 2) * 0.06} className={wide ? "md:col-span-2" : ""}>
+                <Tilt className="h-full">
+                  <Link href={`/work/${w.slug}`} className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-8 md:p-10 ${toneCls[w.tone]} ${wide ? "min-h-[440px]" : "min-h-[420px]"}`}>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className={`rounded-full px-3 py-1 text-xs ${w.tone === "paper" ? "bg-paper text-mute" : "bg-white/10 text-white/80"}`}>{w.kind}</span>
+                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition group-hover:rotate-45 ${w.tone === "paper" ? "bg-ink text-paper" : "bg-white text-ink"}`}>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
-                  ) : (
-                    <p className={`text-sm ${w.tone === "paper" ? "text-mute" : "text-white/50"}`}>{w.year}</p>
-                  )}
-                </div>
-              </Link>
-            </Reveal>
+                    <div className={`my-8 flex items-center gap-8 ${wide ? "md:justify-between" : "flex-col items-start"}`}>
+                      <p className={`whitespace-pre-line font-serif leading-[1.02] tracking-[-0.01em] ${wide ? "text-[clamp(2.4rem,5vw,4.4rem)]" : "text-[clamp(2rem,3.4vw,2.8rem)]"}`}>
+                        {w.headline}
+                      </p>
+                      <div className={`${wide ? "w-full max-w-[380px]" : "w-full"} transition duration-700 group-hover:scale-[1.04]`}>
+                        <WorkCover slug={w.slug} light={w.tone === "paper"} />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-end justify-between gap-4">
+                      <div className="max-w-md">
+                        <p className="text-xl font-semibold tracking-tight">{w.name}</p>
+                        <p className={`mt-1 text-sm leading-relaxed ${w.tone === "paper" ? "text-mute" : "text-white/65"}`}>{w.summary}</p>
+                      </div>
+                      {w.metric ? (
+                        <div className="text-right">
+                          <p className="text-4xl font-semibold tracking-[-0.04em]">{w.metric.value}</p>
+                          <p className={`text-xs ${w.tone === "paper" ? "text-mute" : "text-white/60"}`}>{w.metric.label}</p>
+                        </div>
+                      ) : (
+                        <p className={`text-sm ${w.tone === "paper" ? "text-mute" : "text-white/50"}`}>{w.year}</p>
+                      )}
+                    </div>
+                  </Link>
+                </Tilt>
+              </Reveal>
             );
           })}
         </div>
         <div className="mt-14">
-          <p className="text-sm text-mute">More builds</p>
+          <p className="text-sm text-mute">Also shipped</p>
           <div className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {moreProjects.map((m) => (
               <a key={m.name} href={m.href} className="group flex items-start justify-between gap-3 bg-card p-6 transition hover:bg-paper">
@@ -169,106 +204,38 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* CAPABILITIES */}
-      <Section dark label="What I do" title={<>Four disciplines. <span className="font-serif font-normal italic text-white/60">One operator.</span></>}>
-        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
-          {capabilities.map((c, i) => (
-            <Reveal key={c.title} delay={i * 0.05} className="bg-ink p-8 md:p-10">
-              <h3 className="text-2xl font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-3 max-w-md leading-relaxed text-white/60">{c.body}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {c.detail.map((d) => (
-                  <span key={d} className="rounded-full border border-white/15 px-3 py-1 text-sm text-white/75">{d}</span>
-                ))}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* SERVICES */}
-      <Section id="services" label="Work together" title="Three ways in. One outcome: revenue." intro="Every engagement is scoped on a short call around your numbers.">
-        <div className="grid gap-4 lg:grid-cols-3">
-          {offers.map((o, i) => (
-            <Reveal key={o.name} delay={i * 0.06}>
-              <div className={`flex h-full flex-col rounded-[28px] p-8 ${o.featured ? "bg-ink text-paper shadow-[0_30px_60px_-30px_rgba(43,68,255,.55)]" : "border border-line bg-card"}`}>
-                <div className="flex items-center justify-between">
-                  <p className={`text-sm ${o.featured ? "text-white/50" : "text-mute"}`}>{o.duration}</p>
-                  {o.featured && <span className="rounded-full bg-cobalt px-3 py-1 text-xs font-medium text-white">Most chosen</span>}
-                </div>
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight">{o.name}</h3>
-                <p className={`mt-5 leading-relaxed ${o.featured ? "text-white/60" : "text-mute"}`}>{o.summary}</p>
-                <ul className="mt-6 space-y-3 text-[15px]">
-                  {o.includes.map((x) => (
-                    <li key={x} className="flex items-start gap-3">
-                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${o.featured ? "text-white" : "text-cobalt"}`} />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-                <a href={profile.bookingUrl} className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 pt-3 text-sm font-medium transition ${o.featured ? "mt-10 bg-white text-ink hover:bg-cobalt hover:text-white" : "mt-10 bg-ink text-paper hover:bg-cobalt"}`}>
-                  Start with a call <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* EXPERIENCE */}
-      <Section id="experience" label="Experience" title="Three years owning growth inside four startups.">
+      {/* SPECS */}
+      <Section id="specs" label="Tech specs" title={<>Every number <span className="font-serif font-normal italic text-mute">checks out.</span></>}>
         <div className="divide-y divide-line border-y border-line">
-          {experience.map((r, i) => (
-            <Reveal key={r.company} delay={i * 0.04}>
-              <div className="grid gap-3 py-9 md:grid-cols-[220px_1fr_auto] md:gap-12">
-                <p className="text-sm text-mute">{r.when}</p>
-                <div>
-                  <p className="text-xl font-semibold tracking-tight">{r.title} <span className="font-normal text-mute">· {r.company}</span></p>
-                  <p className="mt-3 max-w-2xl leading-relaxed text-mute">{r.summary}</p>
-                </div>
-                <p className="text-sm text-mute md:text-right">{r.note}</p>
-              </div>
+          {specs.map((g) => (
+            <Reveal key={g.group} className="grid gap-6 py-10 md:grid-cols-[220px_1fr] md:gap-12">
+              <p className="text-2xl font-semibold tracking-tight">{g.group}</p>
+              <dl className="grid gap-x-12 gap-y-7 sm:grid-cols-2">
+                {g.rows.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-sm text-mute">{k}</dt>
+                    <dd className="mt-1.5 text-[17px] leading-snug">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           ))}
         </div>
-
-        <div className="mt-16 grid gap-4 lg:grid-cols-3">
-          <div className="rounded-3xl border border-line bg-card p-8">
-            <p className="text-sm text-mute">Education</p>
-            {education.map((e) => (
-              <div key={e.title} className="mt-6">
-                <p className="font-semibold leading-snug tracking-tight">{e.title}</p>
-                <p className="mt-1 text-sm text-mute">{e.school} · {e.when}</p>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-3xl border border-line bg-card p-8">
-            <p className="text-sm text-mute">Recognition</p>
-            <ul className="mt-6 space-y-3">
-              {credentials.map((c) => (
-                <li key={c} className="flex gap-3 leading-snug"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" />{c}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-3xl bg-cobalt p-8 text-white">
-            <p className="text-sm text-white/60">Daily stack</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {tools.map((t) => (
-                <span key={t} className="rounded-full bg-white/12 px-3 py-1.5 text-sm ring-1 ring-white/20">{t}</span>
-              ))}
-            </div>
-          </div>
-        </div>
       </Section>
 
-      {/* PRINCIPLES */}
-      <Section dark label="How I work" title={<>Diagnose. Build. <span className="font-serif font-normal italic text-cobalt">Compound.</span></>}>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {principles.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.05} className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
-              <p className="font-serif text-4xl italic text-white/30">{["i", "ii", "iii", "iv"][i]}</p>
-              <h3 className="mt-8 text-lg font-semibold tracking-tight">{p.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/55">{p.body}</p>
+      {/* RELEASE NOTES */}
+      <Section id="experience" label="Release notes" title={<>Seven versions <span className="font-serif font-normal italic text-mute">since 2022.</span></>} intro="Every role shipped an upgrade. Newest first.">
+        <Timeline />
+      </Section>
+
+      {/* AVAILABLE FOR EVERYONE */}
+      <Section dark label="Compatibility" title={<>Available for <span className="font-serif font-normal italic text-cobalt">everyone</span> who needs to grow.</>}>
+        <div className="grid gap-4 md:grid-cols-2">
+          {audiences.map((a, i) => (
+            <Reveal key={a.who} delay={(i % 2) * 0.06} className="rounded-3xl border border-white/10 p-8 md:p-10">
+              <p className="text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight tracking-[-0.02em]">
+                <span className="font-semibold">{a.who}</span> <span className="text-white/55">{a.why}</span>
+              </p>
             </Reveal>
           ))}
         </div>
@@ -276,7 +243,7 @@ export default function Home() {
 
       {/* WRITING */}
       {posts.length > 0 && (
-        <Section label="Writing" title="Notes on growth, GTM and AI.">
+        <Section label="Writing" title="Notes from the build.">
           <div className="grid gap-4 md:grid-cols-3">
             {posts.map((p) => (
               <Link key={p.slug} href={`/writing/${p.slug}`} className="group rounded-3xl border border-line bg-card p-8 transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]">
@@ -290,7 +257,7 @@ export default function Home() {
       )}
 
       {/* FAQ */}
-      <Section label="FAQ" title="Questions founders ask.">
+      <Section id="faq" label="FAQ" title="Questions about the product.">
         <div className="divide-y divide-line rounded-3xl border border-line bg-card px-6 md:px-10">
           {faqs.map((f) => (
             <details key={f.q} className="group py-7">
@@ -308,19 +275,33 @@ export default function Home() {
       <section className="bg-ink px-6 pt-28 pb-24 text-paper md:pt-40">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-cobalt px-8 py-20 text-center md:py-28">
           <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]" />
+          <svg viewBox="0 0 800 800" className="spin-slow pointer-events-none absolute left-1/2 top-1/2 w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30" aria-hidden>
+            {[180, 260, 340].map((r, k) => (
+              <g key={r}>
+                <circle cx="400" cy="400" r={r} fill="none" stroke="#fff" strokeOpacity=".5" strokeDasharray={k === 1 ? "2 10" : undefined} />
+                <circle cx={400 + r} cy="400" r={k === 1 ? 8 : 5} fill={k === 1 ? "#ff6a3d" : "#fff"} />
+              </g>
+            ))}
+          </svg>
           <Reveal>
-            <h2 className="relative text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
-              Need growth?
-              <br />
-              <span className="font-serif font-normal italic">Talk to Dev.</span>
+            <p className="relative font-serif text-2xl italic text-white/70">Dev Chopra</p>
+            <h2 className="relative mt-2 text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+              Available now.
             </h2>
             <p className="relative mx-auto mt-8 max-w-xl text-lg text-white/75">
-              30 minutes. You bring the numbers, I bring a clear view of where your next stage of growth is hiding.
+              Building something interesting, or need someone who moves fast across product and growth? Let&apos;s talk.
             </p>
-            <a href={profile.bookingUrl} className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-medium text-ink transition hover:bg-ink hover:text-white">
-              Book a diagnostic <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <p className="relative mt-5 text-sm text-white/60">or email {profile.email}</p>
+            <div className="relative mt-10 flex flex-wrap justify-center gap-3">
+              <Magnetic>
+                <a href={profile.bookingUrl} className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-medium text-ink transition hover:bg-ink hover:text-white">
+                  Get Dev <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </Magnetic>
+              <a href={profile.socials.linkedin} rel="me" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 font-medium text-white transition hover:bg-white/10">
+                Message on LinkedIn
+              </a>
+            </div>
+            <p className="relative mt-5 text-sm text-white/60">{profile.email}</p>
           </Reveal>
         </div>
       </section>

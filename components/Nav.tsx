@@ -2,9 +2,10 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 
 const links = [
+  ["Features", "/#features"],
   ["Work", "/#work"],
-  ["Services", "/#services"],
-  ["Experience", "/#experience"],
+  ["Specs", "/#specs"],
+  ["Releases", "/#experience"],
   ["Writing", "/writing"],
   ["About", "/about"],
 ];
@@ -23,7 +24,7 @@ export function Nav() {
           ))}
         </div>
         <a href={profile.bookingUrl} className="rounded-full bg-ink px-4 py-2 text-[14px] font-medium text-paper transition hover:bg-cobalt">
-          Book a call
+          Get Dev
         </a>
       </nav>
     </header>
