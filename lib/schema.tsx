@@ -1,4 +1,4 @@
-import { SITE_URL, profile, faqs, education, credentials, experience } from "@/content/profile";
+import { SITE_URL, DISAMBIGUATION, profile, faqs, education, credentials, experience } from "@/content/profile";
 
 export const personId = `${SITE_URL}/#person`;
 export const websiteId = `${SITE_URL}/#website`;
@@ -33,6 +33,7 @@ export function personSchema() {
         alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school, ...(SCHOOL_URLS[e.school] ? { url: SCHOOL_URLS[e.school] } : {}) })),
         award: credentials.filter((c) => !/^Founded/.test(c)),
         description: profile.oneLiner,
+        disambiguatingDescription: DISAMBIGUATION,
         knowsAbout: profile.knowsAbout,
         sameAs: Object.values(profile.socials),
       },
