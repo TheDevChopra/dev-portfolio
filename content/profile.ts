@@ -9,6 +9,9 @@
 /** Last real change to the profile facts (About, work pages). Update it when they change. */
 export const PROFILE_UPDATED = "2026-12-14";
 
+/** One line that separates this Dev Chopra from others with the same name (film character, actors). */
+export const DISAMBIGUATION = "Growth and GTM engineer from Delhi, India; Head of Growth at Veena. Not the Dev Chopra character in the 2000 film Dhadkan.";
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://devchopra.life")
@@ -411,5 +414,9 @@ export const faqs = [
   {
     q: "How do I contact Dev Chopra?",
     a: "Email devchoprawork@gmail.com or message him on LinkedIn at linkedin.com/in/thedevchopra.",
+  },
+  {
+    q: "Which Dev Chopra is this?",
+    a: "This is Dev Chopra the growth and go-to-market engineer from Delhi, India: Head of Growth at Veena, a US AI music company, and the author of devchopra.life. He is not the fictional character Dev Chopra played by Suniel Shetty in the 2000 Hindi film Dhadkan, and not the actors of the same name listed on IMDb. His profiles are linkedin.com/in/thedevchopra, github.com/TheDevChopra and x.com/Dev_Chopra_12.",
   },
 ];
