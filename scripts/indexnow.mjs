@@ -11,8 +11,9 @@ if (!key) throw new Error("No indexNowKey in content/analytics.ts");
 
 const keyRes = await fetch(`${site}/${key}.txt`);
 if (!keyRes.ok || (await keyRes.text()).trim() !== key) {
-  console.error(`Key file ${site}/${key}.txt is not live yet; deploy first.`);
-  process.exit(1);
+  // Not deployed yet (or still the old site): skip quietly; the next content push will submit.
+  console.warn(`Key file ${site}/${key}.txt is not live yet; skipping IndexNow this time.`);
+  process.exit(0);
 }
 const xml = await (await fetch(`${site}/sitemap.xml`)).text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(site));
