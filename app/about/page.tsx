@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { SITE_URL, PROFILE_UPDATED, profile, experience, education, credentials, specs, faqs } from "@/content/profile";
 import { JsonLd, personId } from "@/lib/schema";
 import { getLibrary } from "@/lib/library";
@@ -38,9 +39,16 @@ export default function About() {
           ],
         },
       }} />
-      <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />About</p>
-      <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev <span className="font-serif font-normal italic text-cobalt">Chopra</span></h1>
-      <p className="mt-4 text-xl text-mute">{profile.roleLong}</p>
+      <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />About</p>
+          <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev <span className="font-serif font-normal italic text-cobalt">Chopra</span></h1>
+          <p className="mt-4 text-xl text-mute">{profile.roleLong}</p>
+        </div>
+        <figure className="shrink-0">
+          <Image src="/images/dev-chopra-portrait.webp" alt="Portrait of Dev Chopra, Head of Growth at Veena and growth and GTM engineer" width={552} height={758} priority sizes="(min-width: 640px) 200px, 160px" className="h-[220px] w-[160px] rounded-[28px] object-cover ring-1 ring-line sm:h-[275px] sm:w-[200px]" />
+        </figure>
+      </div>
 
       <div className="prose-dc mt-12">
         <h2 id="who-is-dev-chopra">Who is Dev Chopra?</h2>

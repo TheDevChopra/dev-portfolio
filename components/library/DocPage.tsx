@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SITE_URL, profile } from "@/content/profile";
@@ -93,7 +94,8 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
           </div>
           <h1 className="mt-6 max-w-4xl text-balance text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{d.title}</h1>
           <p data-speakable className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">{d.description}</p>
-          <p className="mt-8 text-sm text-mute">
+          <p className="mt-8 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mute">
+            <Image src="/images/dev-chopra-160.webp" alt="Dev Chopra" width={28} height={28} className="mr-1 h-7 w-7 rounded-full object-cover ring-1 ring-line" />
             By <Link href="/about" rel="author" className="text-ink hover:text-cobalt">{profile.name}</Link> · <time dateTime={d.published}>{d.dateLabel}</time> · {d.minutes} min read
           </p>
         </div>
@@ -120,7 +122,10 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
             </div>
           )}
           <div className="mt-14 max-w-[720px] rounded-[28px] bg-ink p-8 text-paper md:p-10">
-            <p className="font-serif text-3xl italic">Written by Dev Chopra.</p>
+            <div className="flex items-center gap-4">
+              <Image src="/images/dev-chopra.webp" alt="Dev Chopra, Head of Growth at Veena" width={64} height={64} className="h-16 w-16 rounded-full object-cover ring-2 ring-white/20" />
+              <p className="font-serif text-3xl italic">Written by Dev Chopra.</p>
+            </div>
             <p className="mt-3 leading-relaxed text-white/60">{profile.oneLiner}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={profile.bookingUrl} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-cobalt hover:text-white">Get Dev <ArrowUpRight className="h-4 w-4" /></a>
