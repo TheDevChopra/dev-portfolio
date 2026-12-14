@@ -33,6 +33,7 @@ export const profile = {
   socials: {
     linkedin: "https://www.linkedin.com/in/thedevchopra/",
     github: "https://github.com/TheDevChopra",
+    x: "https://x.com/Dev_Chopra_12",
   },
   knowsAbout: [
     "Growth marketing",
