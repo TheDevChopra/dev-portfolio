@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocList, KindTabs, LibraryHeader } from "@/components/library/DocList";
-import { KINDS, getDocs } from "@/lib/library";
+import { KINDS, docUrl, getDocs } from "@/lib/library";
+import { JsonLd, collectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,6 +14,7 @@ export default function Page() {
   const docs = getDocs("blog");
   return (
     <main className="pb-24">
+      <JsonLd data={collectionSchema(`${meta.label} by Dev Chopra`, `/blog`, docs.map((d) => ({ title: d.title, url: docUrl(d) })))} />
       <LibraryHeader eyebrow={`${meta.label} · ${docs.length}`} title={<>Notes <span className="font-serif font-normal italic text-cobalt">from the build.</span></>} intro={meta.blurb} />
       <div className="mx-auto max-w-6xl px-6">
         <KindTabs active="blog" />

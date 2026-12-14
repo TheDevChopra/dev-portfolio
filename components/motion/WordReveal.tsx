@@ -7,7 +7,7 @@ function Word({ w, i, n, p, accent }: { w: string; i: number; n: number; p: Moti
   const opacity = useTransform(p, [start, end], [0.12, 1]);
   const y = useTransform(p, [start, end], [6, 0]);
   return (
-    <motion.span style={{ opacity, y }} className={`mr-[0.25em] inline-block ${accent ? "italic text-cobalt" : ""}`}>{w}</motion.span>
+    <motion.span style={{ opacity, y }} className={`inline-block ${accent ? "italic text-cobalt" : ""}`}>{w}</motion.span>
   );
 }
 
@@ -28,7 +28,10 @@ export function WordReveal({ text, className }: { text: string; className?: stri
   return (
     <p ref={ref} className={className}>
       {words.map((raw, i) => (
-        <Word key={i} w={raw.replace(/\*/g, "")} i={i} n={words.length} p={scrollYProgress} accent={flags[i]} />
+        <span key={i}>
+          <Word w={raw.replace(/\*/g, "")} i={i} n={words.length} p={scrollYProgress} accent={flags[i]} />
+          {i < words.length - 1 ? " " : ""}
+        </span>
       ))}
     </p>
   );

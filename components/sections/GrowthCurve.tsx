@@ -58,7 +58,7 @@ export function GrowthCurve() {
             <circle cx={dx} cy={dy} r="18" fill="#2b44ff" opacity=".18" />
           </svg>
           <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-mute">
-            It&apos;s the rate Dev helped a San Francisco startup grow at, month over month. Held for a year, it compounds to{" "}
+            It&apos;s the rate Dev helped a San Francisco startup grow at, month over month, during his engagement there. The curve shows what that rate would compound to if held for a full year:{" "}
             <span className="font-semibold text-ink">3.1×</span>. The dashed line is the same 10% without compounding: 2.2×.
           </p>
         </div>

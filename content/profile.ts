@@ -6,6 +6,9 @@
  */
 
 /** Canonical origin. On Vercel this follows the project's production domain automatically. */
+/** Last real change to the profile facts (About, work pages). Update it when they change. */
+export const PROFILE_UPDATED = "2026-12-14";
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://devchopra.life")
@@ -89,7 +92,7 @@ export const specs: { group: string; rows: [string, string][] }[] = [
       ["Growth rate", "10% month over month, as GTM consultant to a San Francisco startup"],
       ["Demand validation", "125+ signups from PMF research for an AI dating product"],
       ["Automation output", "40+ hours a week automated at Narranova Labs"],
-      ["Time saved for users", "120+ hours a month for TapQR merchants"],
+      ["Shipped product", "TapQR, a live NFC and QR payments product, built solo end to end"],
     ],
   },
   {
@@ -215,7 +218,7 @@ export const experience: Role[] = [
     note: "Washington, United States",
     where: "Remote",
     when: "Jun 2022 – Jun 2023",
-    summary: "Digital storytelling and content repurposing for a US music and content studio. Version 1.0.",
+    summary: "Digital storytelling and content repurposing for a US music and content studio.",
   },
 ];
 
@@ -269,8 +272,8 @@ export const work: Work[] = [
     tags: ["Fintech", "GTM", "Product", "Full-stack"],
     problem: "Small retail merchants juggle card terminals, printed QR stickers and paper ledgers, which creates daily accounting drag and settlement confusion.",
     approach: "Mapped real counter workflows across local shops, then designed one tap-or-scan acceptance flow paired with real-time settlement tracking.",
-    built: "Product architecture, GTM plan and onboarding for a deployed product with a separate frontend and backend. Consolidating acceptance and daily reconciliation saves merchants 120+ operational hours a month.",
-    metric: { value: "120+ hrs", label: "saved per month for merchants" },
+    built: "Product architecture, GTM plan and onboarding for a deployed product with a separate frontend and backend. One flow for accepting payments and reconciling the day, designed to remove manual bookkeeping.",
+    metric: { value: "Live", label: "deployed web product, solo build" },
     links: [
       { label: "tapqr.live", href: "https://tapqr.live/" },
       { label: "Frontend repo", href: "https://github.com/TheDevChopra/tapqr-platform" },
@@ -398,7 +401,7 @@ export const faqs = [
   },
   {
     q: "What results has Dev Chopra delivered?",
-    a: "10% month-over-month growth as GTM consultant to a San Francisco startup; 125+ signups from PMF research for an AI dating product; social media for 6 brands at once at Brandmeld; 40+ hours a week of work automated at Narranova Labs; and 120+ hours a month saved for TapQR merchants. He has shipped 31 public repositories.",
+    a: "10% month-over-month growth as GTM consultant to a San Francisco startup; 125+ signups from PMF research for an AI dating product; social media for 6 brands at once at Brandmeld; and 40+ hours a week of work automated at Narranova Labs. He built and shipped TapQR, a live payments product, on his own, and has 31 public repositories.",
   },
   {
     q: "Who is Dev Chopra for?",

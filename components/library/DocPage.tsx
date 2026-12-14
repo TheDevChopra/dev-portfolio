@@ -60,12 +60,16 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
             inLanguage: "en",
             url,
             mainEntityOfPage: url,
-            author: { "@type": "Person", "@id": personId, name: profile.name, url: SITE_URL },
-            publisher: { "@type": "Person", "@id": personId, name: profile.name },
+            author: { "@id": personId },
+            publisher: { "@id": personId },
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            breadcrumb: { "@id": `${url}#breadcrumb` },
             image: `${url}/opengraph-image`,
+            speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "[data-speakable]"] },
           },
           {
             "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
               { "@type": "ListItem", position: 2, name: "Library", item: `${SITE_URL}/writing` },
@@ -88,7 +92,7 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
             {STATUS_LABEL[d.status] && kind === "case-studies" && <span className="rounded-full bg-card px-3 py-1 text-mute ring-1 ring-line">{STATUS_LABEL[d.status]}</span>}
           </div>
           <h1 className="mt-6 max-w-4xl text-balance text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{d.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">{d.description}</p>
+          <p data-speakable className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">{d.description}</p>
           <p className="mt-8 text-sm text-mute">
             By <Link href="/about" rel="author" className="text-ink hover:text-cobalt">{profile.name}</Link> · <time dateTime={d.published}>{d.dateLabel}</time> · {d.minutes} min read
           </p>

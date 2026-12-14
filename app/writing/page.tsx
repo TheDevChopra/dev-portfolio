@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DocList, KindTabs, LibraryHeader } from "@/components/library/DocList";
-import { KINDS, getDocs, getLibrary } from "@/lib/library";
+import { KINDS, docUrl, getDocs, getLibrary } from "@/lib/library";
+import { JsonLd, collectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Library: research, articles, case studies",
@@ -15,6 +16,7 @@ export default function Library() {
   const words = all.reduce((n, d) => n + d.words, 0);
   return (
     <main className="pb-24">
+      <JsonLd data={collectionSchema("The library of Dev Chopra", "/writing", all.map((d) => ({ title: d.title, url: docUrl(d) })))} />
       <LibraryHeader
         eyebrow={`Library · ${all.length} pieces · ${Math.round(words / 1000)}k words`}
         title={<>The library. <span className="font-serif font-normal italic text-cobalt">Read the thinking.</span></>}

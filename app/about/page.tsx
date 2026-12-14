@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL, profile, experience, education, credentials, specs, faqs } from "@/content/profile";
+import { SITE_URL, PROFILE_UPDATED, profile, experience, education, credentials, specs, faqs } from "@/content/profile";
 import { JsonLd, personId } from "@/lib/schema";
 import { getLibrary } from "@/lib/library";
 
@@ -27,8 +27,16 @@ export default function About() {
         "@id": `${SITE_URL}/about#page`,
         url: `${SITE_URL}/about`,
         name: "About Dev Chopra",
-        dateModified: new Date().toISOString().slice(0, 10),
+        dateModified: PROFILE_UPDATED,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: { "@id": personId },
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+          ],
+        },
       }} />
       <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />About</p>
       <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev <span className="font-serif font-normal italic text-cobalt">Chopra</span></h1>
@@ -54,7 +62,7 @@ export default function About() {
           strategy; UX and onboarding design; product improvements and new builds; and automation and AI agent workflows that let a small
           team move faster. He has shipped 31 public repositories and is building 30+ AI products in a personal sprint. Concrete
           examples: PMF research for an AI dating product that brought 125+ signups; automation at Narranova Labs that saves 40+ hours a
-          week; and TapQR, an NFC and QR payments product that saves small merchants 120+ hours a month. He is especially interested in
+          week; and TapQR, an NFC and QR payments product for small merchants that he built and shipped on his own. He is especially interested in
           AI, SaaS and systems where small improvements create large outcomes.
         </p>
 

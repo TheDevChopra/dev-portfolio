@@ -46,3 +46,7 @@ Write the clearest, most quotable description of what you do, and repeat it cons
 - [Semrush: Microsoft Clarity scrape-to-referral](https://www.semrush.com/blog/microsoft-clarity-scrape-to-referral/)
 - [Microsoft Learn: AI Platform channel groups in Clarity](https://learn.microsoft.com/en-za/clarity/insights/ai-channel-group)
 - [GPO: November 2026 state of search and AI](https://gpo.com/blog/november-2026-state-of-search-ai/)
+- [Vested Marketing: November 2026 AI search updates](https://www.vested.marketing/blog/ai-search-updates-november-2026)
+- [Digitaleer: AI impact on Google search traffic, 2026 data](https://www.digitaleer.com/ai-impact-google-search-traffic-2026/)
+
+The Marie Haynes, 95-site, SE Ranking and ChatGPT query-volume figures are as reported in these November 2026 roundups; I haven't been able to read each original study.

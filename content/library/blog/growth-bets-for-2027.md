@@ -54,3 +54,16 @@ Figma put code on the canvas; video understanding got about 20 times cheaper; ag
 ## The one-line version
 
 In 2027, growth goes to teams that are **easy for AI to describe, fast to ship, and disciplined about what they automate.** If you want help building that, [get in touch](/about#contact).
+
+## Sources
+
+- [Search Engine Land: Google AI Mode cuts clicks, field experiment](https://searchengineland.com/google-ai-mode-cuts-clicks-satisfaction-study-490494)
+- [Microsoft Clarity: AI scrape-to-referral insights](https://clarity.microsoft.com/blog/scrape-to-referral-insights/)
+- [Google Search Central: Search Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
+- [ICONIQ: State of Go-to-Market 2026](https://www.iconiq.com/growth/reports/state-of-go-to-market-2026)
+- [SiliconANGLE: Claude Duet leaves research preview](https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/)
+- [Dark Reading: TrojanPony and fake AI coding skills](https://darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos)
+- [Bain: AI pricing, a reality check](https://www.bain.com/insights/ai-pricing-a-reality-check-on-effort-usage-and-outcomes/)
+- [Figma: Everything announced at Config 2026](https://forum.figma.com/product-updates-3/everything-announced-at-config-2026-55221)
+- [VentureBeat: GPT-6.3 Astra](https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode)
+- [Google: Universal Commerce Protocol](https://developers.google.com/universal-commerce-protocol)
