@@ -100,7 +100,7 @@ export default function About() {
         <h2 id="contact">How do you contact Dev Chopra?</h2>
         <p>
           Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or message him on{" "}
-          <a href={profile.socials.linkedin} rel="me">LinkedIn</a>. His code is on <a href={profile.socials.github} rel="me">GitHub</a>.
+          <a href={profile.socials.linkedin} rel="me">LinkedIn</a>. His code is on <a href={profile.socials.github} rel="me">GitHub</a>, and he posts on <a href={profile.socials.x} rel="me">X</a>.
           He works remotely with teams worldwide and overlaps US mornings from Delhi.
         </p>
 

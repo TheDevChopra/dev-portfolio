@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: SITE_URL }],
   alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "Dev Chopra: library" }] } },
   openGraph: { type: "website", url: SITE_URL, siteName: profile.name, title, description: profile.metaDescription },
-  twitter: { card: "summary_large_image", title, description: profile.metaDescription },
+  twitter: { card: "summary_large_image", title, description: profile.metaDescription, creator: "@Dev_Chopra_12", site: "@Dev_Chopra_12" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   verification: {
     ...(analytics.googleVerification ? { google: analytics.googleVerification } : {}),
