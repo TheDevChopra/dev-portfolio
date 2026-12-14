@@ -9,7 +9,7 @@
  * - Vercel Web Analytics and Speed Insights need no ID: switch them on in the Vercel project's Analytics tab.
  */
 export const analytics = {
-  clarityId: process.env.NEXT_PUBLIC_CLARITY_ID || "",
+  clarityId: process.env.NEXT_PUBLIC_CLARITY_ID || "zsvvyyldkg",
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "",
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "",
