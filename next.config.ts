@@ -9,7 +9,20 @@ const articleSlugs = fs
   .map((f) => fs.readFileSync(path.join(process.cwd(), "content/library/articles", f), "utf8").match(/^slug:\s*["']?([^"'\n]+)/m)?.[1])
   .filter((s): s is string => Boolean(s));
 
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // Tells agents where the plain-text summary lives.
+  { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' },
+];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
   async redirects() {
     return [
       { source: "/writing/:slug", destination: "/blog/:slug", permanent: true },
