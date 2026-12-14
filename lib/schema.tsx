@@ -20,6 +20,7 @@ export function personSchema() {
         name: profile.name,
         alternateName: ["TheDevChopra", "Dev Chopra (growth and GTM engineer)"],
         url: SITE_URL,
+        image: { "@type": "ImageObject", "@id": `${SITE_URL}/#photo`, url: `${SITE_URL}/images/dev-chopra.jpg`, width: 640, height: 640, caption: "Dev Chopra" },
         jobTitle: profile.role,
         worksFor: experience.filter((r) => r.current).map((r) => ({
           "@type": "Organization",

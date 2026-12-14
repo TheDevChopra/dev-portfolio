@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, ArrowDown, Plus } from "lucide-react";
 import {
   profile, pitch, specs, proof, audiences, experience, industries, work, moreProjects, faqs,
@@ -75,9 +76,10 @@ export default function Home() {
                 </Link>
               </div>
               {current && (
-                <p className="mt-8 text-sm text-mute">
-                  Currently shipping as <span className="text-ink">{current.title}</span> at{" "}
-                  <span className="text-ink">{current.company}</span>, {current.note}.
+                <p className="mt-8 flex items-center gap-2.5 text-sm text-mute">
+                  <Image src="/images/dev-chopra-160.webp" alt="Dev Chopra" width={32} height={32} priority className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-line" />
+                  <span>Currently shipping as <span className="text-ink">{current.title}</span> at{" "}
+                  <span className="text-ink">{current.company}</span>, {current.note}.</span>
                 </p>
               )}
             </Reveal>
