@@ -10,7 +10,7 @@
  */
 export const analytics = {
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID || "zsvvyyldkg",
-  ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "",
+  ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "G-X8KS0H7690",
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "",
   /** IndexNow key (public by design): the file public/<key>.txt proves ownership to Bing, Yandex, Seznam, Naver. */
