@@ -84,3 +84,8 @@ html.lenis, html.lenis body { height: auto; }
   html { scroll-behavior: auto; }
   .ticker, .flow, .spin-slow { animation: none; }
 }
+
+/* Hero entrance in CSS, not JS: text is painted on first frame (good LCP) and still fades up. */
+@keyframes hero-in { from { opacity: .01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in .7s cubic-bezier(.21,.47,.32,.98) both; }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }

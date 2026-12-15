@@ -19,7 +19,7 @@ function Orbit({ radius, tilt, speed, label, color, phase }: { radius: number; t
         <meshBasicMaterial color="#0c0c0d" transparent opacity={0.22} />
       </mesh>
       <group ref={sat}>
-        <mesh castShadow>
+        <mesh>
           <sphereGeometry args={[0.13, 48, 48]} />
           <meshPhysicalMaterial color={color} roughness={0.15} metalness={0.1} clearcoat={1} />
         </mesh>
@@ -45,7 +45,7 @@ function Rig() {
   return (
     <group ref={g}>
       <Float speed={1.6} rotationIntensity={0.4} floatIntensity={0.8}>
-        <mesh castShadow>
+        <mesh>
           <icosahedronGeometry args={[1.05, 24]} />
           <MeshDistortMaterial color="#3550ff" distort={0.32} speed={1.8} roughness={0.08} metalness={0.15} clearcoat={1} clearcoatRoughness={0.1} />
         </mesh>
@@ -58,18 +58,16 @@ function Rig() {
   );
 }
 
-export default function GrowthCore() {
-  const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export default function GrowthCore({ running = true }: { running?: boolean }) {
   return (
     <Canvas
-      shadows
-      dpr={[1, 2]}
-      frameloop={reduce ? "demand" : "always"}
+      dpr={[1, 1.75]}
+      frameloop={running ? "always" : "never"}
       camera={{ position: [0, 0.3, 8.4], fov: 38 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
       <ambientLight intensity={0.6} />
-      <directionalLight position={[3, 5, 4]} intensity={1.6} castShadow />
+      <directionalLight position={[3, 5, 4]} intensity={1.6} />
       <Rig />
       <ContactShadows position={[0, -2.2, 0]} opacity={0.28} scale={10} blur={2.6} far={4} color="#1a2bd6" />
       <Environment resolution={256}>
