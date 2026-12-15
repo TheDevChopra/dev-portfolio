@@ -8,8 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newest = (kind?: string) => docs.filter((d) => !kind || d.kind === kind).map((d) => d.published).sort().at(-1) ?? PROFILE_UPDATED;
   const latest = [newest(), PROFILE_UPDATED].sort().at(-1)!;
   return [
-    { url: SITE_URL, images: [`${SITE_URL}/images/dev-chopra.jpg`], lastModified: latest, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/about`, images: [`${SITE_URL}/images/dev-chopra-portrait.jpg`, `${SITE_URL}/images/dev-chopra.jpg`], lastModified: PROFILE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: SITE_URL, lastModified: latest, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/about`, lastModified: PROFILE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/writing`, lastModified: newest(), changeFrequency: "weekly", priority: 0.8 },
     ...KINDS.map((k) => ({ url: `${SITE_URL}/${k.kind}`, lastModified: newest(k.kind), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...work.map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: PROFILE_UPDATED, priority: 0.6 })),
