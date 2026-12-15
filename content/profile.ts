@@ -7,7 +7,7 @@
 
 /** Canonical origin. On Vercel this follows the project's production domain automatically. */
 /** Last real change to the profile facts (About, work pages). Update it when they change. */
-export const PROFILE_UPDATED = "2026-12-14";
+export const PROFILE_UPDATED = "2026-12-15";
 
 /** One line that separates this Dev Chopra from others with the same name (film character, actors). */
 export const DISAMBIGUATION = "Growth and GTM engineer from Delhi, India; Head of Growth at Veena. Not the Dev Chopra character in the 2000 film Dhadkan.";
@@ -412,11 +412,27 @@ export const faqs = [
     a: "Anyone who needs to grow: founders without a growth team, startups with a product but no repeatable acquisition, product teams whose launches don't land, and marketing teams that need someone who can build. He works remotely, worldwide, overlapping US mornings.",
   },
   {
+    q: "Is Dev Chopra a growth marketer in Delhi?",
+    a: "Yes. Dev Chopra is a growth marketer and GTM engineer based in Delhi, India. He has worked with six companies since 2022, three of them in the US, and works remotely with teams in India, the US and elsewhere, overlapping US mornings.",
+  },
+  {
+    q: "Does Dev Chopra work with US startups?",
+    a: "Yes. He is Head of Growth at Veena, a US AI music company, and was previously GTM consultant to a San Francisco startup, where the company grew 10% month over month. Three of the six companies he has worked with are in the US.",
+  },
+  {
+    q: "What is a growth and GTM engineer?",
+    a: "A growth and GTM engineer finds what limits a company's growth and then builds the fix: research and positioning, landing pages and onboarding, tracking, outbound systems, automation and AI agents. It combines the work of a growth marketer, a GTM (go-to-market) engineer and a product builder in one person.",
+  },
+  {
+    q: "Is Dev Chopra available for hire?",
+    a: "He is open to growth, GTM and AI projects with founders and teams. The best way to start is an email to devchoprawork@gmail.com with your product, your current numbers and the one metric you want to move.",
+  },
+  {
     q: "How do I contact Dev Chopra?",
     a: "Email devchoprawork@gmail.com or message him on LinkedIn at linkedin.com/in/thedevchopra.",
   },
   {
     q: "Which Dev Chopra is this?",
-    a: "This is Dev Chopra the growth and go-to-market engineer from Delhi, India: Head of Growth at Veena, a US AI music company, and the author of devchopra.life. He is not the fictional character Dev Chopra played by Suniel Shetty in the 2000 Hindi film Dhadkan, and not the actors of the same name listed on IMDb. His profiles are linkedin.com/in/thedevchopra, github.com/TheDevChopra and x.com/Dev_Chopra_12.",
+    a: "This is Dev Chopra the growth and go-to-market engineer from Delhi, India: Head of Growth at Veena, a US AI music company, and the author of devchopra.life. He is not the fictional character Dev Chopra played by Suniel Shetty in the 2000 Hindi film Dhadkan, not the actors of the same name listed on IMDb, and not a wellness author or speaker. His profiles are linkedin.com/in/thedevchopra, github.com/TheDevChopra and x.com/Dev_Chopra_12.",
   },
 ];
