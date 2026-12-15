@@ -5,14 +5,15 @@ import { experience } from "@/content/profile";
 
 /** Release notes: a version line that draws itself as you scroll; each node lights up as it is reached. */
 export function Timeline() {
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <ol ref={ref} className="relative">
-      <div className="absolute left-[11px] top-2 bottom-2 w-px bg-line md:left-[231px]" />
-      <motion.div style={{ scaleY }} className="absolute left-[11px] top-2 bottom-2 w-[2px] origin-top bg-cobalt md:left-[230px]" />
+    <div ref={ref} className="relative">
+      <div aria-hidden="true" className="absolute left-[11px] top-2 bottom-2 w-px bg-line md:left-[231px]" />
+      <motion.div aria-hidden="true" style={{ scaleY }} className="absolute left-[11px] top-2 bottom-2 w-[2px] origin-top bg-cobalt md:left-[230px]" />
+      <ol className="relative">
       {experience.map((r, i) => {
         const v = experience.length - i;
         return (
@@ -43,6 +44,7 @@ export function Timeline() {
           </motion.li>
         );
       })}
-    </ol>
+      </ol>
+    </div>
   );
 }

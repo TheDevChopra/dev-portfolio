@@ -41,7 +41,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-cobalt/10 blur-[120px]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-6 pt-32 pb-16 md:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
-            <Reveal>
+            <div className="hero-in">
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] text-mute shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cobalt/60" />
@@ -49,21 +49,21 @@ export default function Home() {
                 </span>
                 {profile.availability}
               </p>
-            </Reveal>
-            <Reveal delay={0.05}>
+            </div>
+            <div className="hero-in" style={{ animationDelay: "0.05s" }}>
               <p className="mt-8 font-serif text-2xl italic text-mute md:text-3xl">{pitch.eyebrow}</p>
               <h1 className="mt-1 text-[clamp(3.6rem,10vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
                 {pitch.headline}
               </h1>
-            </Reveal>
-            <Reveal delay={0.12}>
+            </div>
+            <div className="hero-in" style={{ animationDelay: "0.12s" }}>
               <p className="mt-7 text-[clamp(1.5rem,2.6vw,2.1rem)] font-medium leading-tight tracking-[-0.02em]">
                 The whole growth team,{" "}
                 <span className="font-serif font-normal italic text-cobalt">in one person.</span>
               </p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">{pitch.intro}</p>
-            </Reveal>
-            <Reveal delay={0.2}>
+            </div>
+            <div className="hero-in" style={{ animationDelay: "0.20s" }}>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <Magnetic>
                   <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-paper transition hover:bg-cobalt">
@@ -82,7 +82,7 @@ export default function Home() {
                   <span className="text-ink">{current.company}</span>, {current.note}.</span>
                 </p>
               )}
-            </Reveal>
+            </div>
           </div>
           <div className="relative -mx-6 -mt-4 h-[340px] sm:h-[440px] lg:mx-0 lg:-mr-10 lg:mt-0 lg:h-[640px]">
             <HeroScene />
