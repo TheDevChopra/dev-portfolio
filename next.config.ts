@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/about#contact", permanent: true },
       { source: "/resume", destination: "/about#experience", permanent: true },
       { source: "/gallery", destination: "/#work", permanent: true },
+      // The previous site's project pages, superseded by the case studies.
+      { source: "/projects/tapqr", destination: "/case-studies/tapqr", permanent: true },
+      { source: "/projects/buildwithdev", destination: "/case-studies/buildwithdev", permanent: true },
+      { source: "/projects/smart-home", destination: "/case-studies/hublix", permanent: true },
+      { source: "/projects/cafe-brand", destination: "/case-studies/cafe-ordering", permanent: true },
+      { source: "/projects/daw-elements", destination: "/case-studies/veena-studio", permanent: true },
+      { source: "/projects", destination: "/case-studies", permanent: true },
+      { source: "/projects/:slug", destination: "/case-studies", permanent: true },
     ];
   },
 };
