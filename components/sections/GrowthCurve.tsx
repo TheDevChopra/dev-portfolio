@@ -25,9 +25,9 @@ export function GrowthCurve() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
-              <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />Performance</p>
+              <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-ink/30" />Performance</p>
               <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.04] tracking-[-0.035em] md:text-[48px]">
-                10% a month <span className="font-serif font-normal italic text-mute">doesn&apos;t sound like much.</span>
+                10% a month <span className="text-mute">doesn&apos;t sound like much</span>
               </h2>
             </div>
             <div className="text-right">
@@ -47,7 +47,7 @@ export function GrowthCurve() {
             {months.map((d) => (
               <g key={d.m}>
                 <line x1={pt(d.m, 1)[0]} x2={pt(d.m, 1)[0]} y1={PAD} y2={H - PAD} stroke="#0c0c0d" strokeOpacity=".06" />
-                <text x={pt(d.m, 1)[0]} y={H - 12} textAnchor="middle" fontSize="13" fill="#6d6c68">{d.m === 0 ? "Now" : `M${d.m}`}</text>
+                <text x={pt(d.m, 1)[0]} y={H - 12} textAnchor="middle" fontSize="13" fill="#6d6c68" fontFamily="var(--font-geist-mono)">{d.m === 0 ? "Now" : `M${d.m}`}</text>
               </g>
             ))}
             <line x1={PAD} x2={W - PAD} y1={H - PAD} y2={H - PAD} stroke="#0c0c0d" strokeOpacity=".25" />

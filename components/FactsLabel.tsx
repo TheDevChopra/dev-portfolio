@@ -19,8 +19,7 @@ const proven = [
 export function FactsLabel() {
   return (
     <div className="relative w-full max-w-[400px]">
-      <div className="absolute -inset-6 rounded-[40px] bg-cobalt/15 blur-3xl" />
-      <div className="relative rotate-[1.5deg] rounded-[22px] border border-ink/80 bg-card p-6 font-sans text-ink shadow-[0_40px_80px_-40px_rgba(12,12,13,.45)] transition duration-500 hover:rotate-0">
+      <div className="relative rotate-[1.5deg] rounded-2xl border border-ink/80 bg-card p-6 font-sans text-ink shadow-[0_32px_64px_-32px_rgba(12,12,13,.35)]">
         <p className="text-[40px] font-black leading-none tracking-[-0.04em]">Growth Facts</p>
         <div className="mt-2 flex justify-between border-b border-ink pb-2 text-[13px]">
           <span>Serving size</span>
@@ -37,7 +36,7 @@ export function FactsLabel() {
         </div>
         <p className="border-b border-ink py-1.5 text-right text-[11px] font-semibold">% Daily value*</p>
         {rows.map((r) => (
-          <div key={r.k} className={`flex justify-between border-b border-ink/25 py-1.5 text-[13.5px] ${r.indent ? "pl-4 text-mute" : ""}`}>
+          <div key={r.k} className={`flex justify-between border-b border-ink/25 py-1.5 text-[13px] ${r.indent ? "pl-4 text-mute" : ""}`}>
             <span className={r.strong ? "font-bold" : ""}>{r.k}</span>
             <span className={r.strong ? "font-bold" : ""}>{r.v}</span>
           </div>
@@ -45,13 +44,13 @@ export function FactsLabel() {
         <div className="mt-1 border-t-[6px] border-ink pt-2">
           <p className="text-[11px] font-semibold uppercase tracking-wider">Proven in the field</p>
           {proven.map(([k, v]) => (
-            <div key={k} className="flex justify-between border-b border-ink/25 py-1.5 text-[13.5px]">
+            <div key={k} className="flex justify-between border-b border-ink/25 py-1.5 text-[13px]">
               <span>{k}</span>
               <span className="font-bold">{v}</span>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[10.5px] leading-snug text-mute">
+        <p className="mt-3 text-[11px] leading-snug text-mute">
           * Contains: research, strategy, design, code and launch. Made in Delhi, shipped worldwide. Best served to teams that need to grow.
         </p>
       </div>

@@ -7,11 +7,11 @@ function Word({ w, i, n, p, accent }: { w: string; i: number; n: number; p: Moti
   const opacity = useTransform(p, [start, end], [0.12, 1]);
   const y = useTransform(p, [start, end], [6, 0]);
   return (
-    <motion.span style={{ opacity, y }} className={`inline-block ${accent ? "italic text-cobalt" : ""}`}>{w}</motion.span>
+    <motion.span style={{ opacity, y }} className={`inline-block ${accent ? "text-ink" : ""}`}>{w}</motion.span>
   );
 }
 
-/** Each word fades in as the paragraph scrolls through the viewport. Words wrapped in *asterisks* get the accent. */
+/** Each word fades in as the paragraph scrolls through the viewport. Words wrapped in *asterisks* are set in the primary text colour. */
 export function WordReveal({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });

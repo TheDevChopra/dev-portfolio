@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <main className="pb-24">
       <JsonLd data={collectionSchema(`${meta.label} by Dev Chopra`, `/articles`, docs.map((d) => ({ title: d.title, url: docUrl(d) })))} />
-      <LibraryHeader eyebrow={`${meta.label} · ${docs.length}`} title={<>Arguments, <span className="font-serif font-normal italic text-cobalt">with receipts.</span></>} intro={meta.blurb} />
+      <LibraryHeader eyebrow={`${meta.label} · ${docs.length}`} title={<>Arguments, <span className="text-mute">with receipts</span></>} intro={meta.blurb} />
       <div className="mx-auto max-w-6xl px-6">
         <KindTabs active="articles" />
         <div className="mt-10"><DocList docs={docs} /></div>
