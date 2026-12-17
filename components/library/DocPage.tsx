@@ -103,7 +103,7 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
         <aside className="hidden lg:block">
           {d.toc.length > 2 && (
             <nav aria-label="Contents" className="sticky top-28">
-              <p className="text-xs font-semibold uppercase tracking-wider text-mute">Contents</p>
+              <p className="text-sm font-medium text-mute">Contents</p>
               <ol className="mt-4 space-y-2.5 border-l border-line">
                 {d.toc.map((t) => (
                   <li key={t.id}><a href={`#${t.id}`} className="-ml-px block border-l border-transparent pl-4 text-sm leading-snug text-mute transition hover:border-cobalt hover:text-ink">{t.text}</a></li>
@@ -120,7 +120,7 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
             </div>
           )}
           <div className="mt-14 max-w-[720px] rounded-[28px] bg-ink p-8 text-paper md:p-10">
-            <p className="font-serif text-3xl italic">Written by Dev Chopra.</p>
+            <p className="text-2xl font-semibold tracking-tight">Written by Dev Chopra</p>
             <p className="mt-3 leading-relaxed text-white/60">{profile.oneLiner}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={profile.bookingUrl} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-cobalt hover:text-white">Get Dev <ArrowUpRight className="h-4 w-4" /></a>
@@ -135,7 +135,7 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
           <p className="text-sm text-mute">Keep reading</p>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {more.map((x) => x && (
-              <Link key={docUrl(x)} href={docUrl(x)} className="group rounded-3xl border border-line bg-card p-7 transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]">
+              <Link key={docUrl(x)} href={docUrl(x)} className="group rounded-3xl border border-line bg-card p-7 transition-colors duration-200 hover:border-ink/20">
                 <p className="text-xs text-mute">{KINDS.find((k) => k.kind === x.kind)?.singular} · {x.minutes} min</p>
                 <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight group-hover:text-cobalt">{x.title}</h3>
               </Link>

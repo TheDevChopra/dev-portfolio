@@ -100,21 +100,19 @@ export function ProductFilm() {
     <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />The film</p>
+          <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-ink/30" />The film</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.04] tracking-[-0.035em] md:text-[56px]">
-            How it works, <span className="font-serif font-normal italic text-mute">in twenty seconds.</span>
+            How it works, <span className="text-mute">in twenty seconds</span>
           </h2>
         </div>
       </div>
-      <div ref={ref} className="relative overflow-hidden rounded-[32px] bg-cobalt text-white shadow-[0_60px_120px_-50px_rgba(43,68,255,.7)]">
-        <div className="pointer-events-none absolute -top-1/2 left-1/3 h-[140%] w-[60%] rounded-full bg-white/10 blur-[100px]" />
-        <div className="grain pointer-events-none absolute inset-0 opacity-[.12]" />
+      <div ref={ref} className="relative overflow-hidden rounded-[32px] bg-ink text-white">
         <div className="relative grid aspect-[16/10] items-center gap-6 p-8 md:aspect-[16/8] md:grid-cols-[1fr_1fr] md:p-14">
           <AnimatePresence mode="wait">
             <motion.div key={`t${i}`} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.5, ease }}>
               <p className="font-mono text-sm text-white/60">0{i + 1} / 0{scenes.length}</p>
-              <p className="mt-3 text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.05em]">{s.word}.</p>
-              <p className="mt-5 max-w-sm font-serif text-xl italic text-white/80 md:text-2xl">{s.line}</p>
+              <p className="mt-3 text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.05em]">{s.word}</p>
+              <p className="mt-5 max-w-sm text-lg leading-snug text-white/70 md:text-xl">{s.line}</p>
             </motion.div>
           </AnimatePresence>
           <AnimatePresence mode="wait">
@@ -124,8 +122,8 @@ export function ProductFilm() {
           </AnimatePresence>
         </div>
         {/* player chrome */}
-        <div className="relative flex items-center gap-4 border-t border-white/15 px-6 py-4 md:px-10">
-          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className="grid h-9 w-9 place-items-center rounded-full bg-white text-cobalt transition hover:scale-105">
+        <div className="relative flex items-center gap-4 border-t border-white/10 px-6 py-4 md:px-10">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className="grid h-9 w-9 place-items-center rounded-full bg-white text-ink transition-[background-color,transform] duration-200 ease-out hover:bg-white/85 active:scale-[.96]">
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
           </button>
           <div className="flex flex-1 gap-1.5">

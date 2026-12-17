@@ -19,7 +19,7 @@ export default function Library() {
       <JsonLd data={collectionSchema("The library of Dev Chopra", "/writing", all.map((d) => ({ title: d.title, url: docUrl(d) })))} />
       <LibraryHeader
         eyebrow={`Library · ${all.length} pieces · ${Math.round(words / 1000)}k words`}
-        title={<>The library. <span className="font-serif font-normal italic text-cobalt">Read the thinking.</span></>}
+        title={<>The library. <span className="text-mute">Read the thinking</span></>}
         intro="Research papers, articles, case studies and notes on product, growth, design and AI. Sourced, dated and labelled for what they are."
       />
       <div className="mx-auto max-w-6xl px-6">
@@ -28,7 +28,7 @@ export default function Library() {
           {KINDS.map((k) => {
             const n = getDocs(k.kind).length;
             return (
-              <Link key={k.kind} href={`/${k.kind}`} className="group flex flex-col justify-between rounded-3xl border border-line bg-card p-7 transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]">
+              <Link key={k.kind} href={`/${k.kind}`} className="group flex flex-col justify-between rounded-3xl border border-line bg-card p-7 transition-colors duration-200 hover:border-ink/20">
                 <div className="flex items-start justify-between">
                   <p className="text-5xl font-semibold tracking-[-0.05em]">{n}</p>
                   <ArrowUpRight className="h-5 w-5 text-mute transition group-hover:rotate-45 group-hover:text-cobalt" />

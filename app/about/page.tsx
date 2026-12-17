@@ -40,8 +40,8 @@ export default function About() {
       }} />
       <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />About</p>
-          <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev <span className="font-serif font-normal italic text-cobalt">Chopra</span></h1>
+          <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-ink/30" />About</p>
+          <h1 className="mt-5 text-6xl font-semibold tracking-[-0.045em] md:text-8xl">Dev Chopra</h1>
           <p className="mt-4 text-xl text-mute">{profile.roleLong}</p>
         </div>
       </div>

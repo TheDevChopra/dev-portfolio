@@ -19,7 +19,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const w = work.find((x) => x.slug === slug);
   if (!w) notFound();
-  const tone = w.tone === "blue" ? "bg-cobalt text-white" : w.tone === "ink" ? "bg-ink text-paper" : "bg-card text-ink border border-line";
+  const tone = w.tone === "blue" ? "bg-ink text-paper" : w.tone === "ink" ? "bg-ink text-paper" : "bg-card text-ink border border-line";
   const rows = [["The problem", w.problem], ["The approach", w.approach], ["What exists", w.built]];
   return (
     <main className="mx-auto max-w-5xl px-6 pt-36 pb-28">

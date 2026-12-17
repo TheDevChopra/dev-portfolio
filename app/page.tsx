@@ -8,11 +8,9 @@ import { JsonLd, faqSchema } from "@/lib/schema";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { FactsLabel } from "@/components/FactsLabel";
-import { HeroScene } from "@/components/three/HeroScene";
 import { CountUp } from "@/components/motion/CountUp";
 import { WordReveal } from "@/components/motion/WordReveal";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { Tilt } from "@/components/motion/Tilt";
+import { GrowthLoop } from "@/components/GrowthLoop";
 import { FeatureScroller } from "@/components/sections/FeatureScroller";
 import { GrowthCurve } from "@/components/sections/GrowthCurve";
 import { ProductFilm } from "@/components/sections/ProductFilm";
@@ -20,9 +18,9 @@ import { Timeline } from "@/components/sections/Timeline";
 import { WorkCover } from "@/components/art/WorkCover";
 
 const toneCls = {
-  ink: "bg-ink text-paper",
-  blue: "bg-cobalt text-white",
-  paper: "bg-card text-ink border border-line",
+  ink: "bg-ink text-paper hover:bg-soft",
+  blue: "bg-ink text-paper hover:bg-soft",
+  paper: "bg-card text-ink border border-line hover:border-ink/20",
 } as const;
 
 export default function Home() {
@@ -37,20 +35,16 @@ export default function Home() {
       {/* HERO: the launch */}
       <section className="relative overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-cobalt/10 blur-[120px]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-6 pt-32 pb-16 md:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
             <div className="hero-in">
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] text-mute shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cobalt/60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cobalt" />
-                </span>
+              <p className="inline-flex items-center gap-2 text-sm text-mute">
+                <span className="h-2 w-2 rounded-full bg-live" aria-hidden="true" />
                 {profile.availability}
               </p>
             </div>
             <div className="hero-in" style={{ animationDelay: "0.05s" }}>
-              <p className="mt-8 font-serif text-2xl italic text-mute md:text-3xl">{pitch.eyebrow}</p>
+              <p className="mt-8 text-2xl font-medium tracking-[-0.02em] text-mute md:text-3xl">{pitch.eyebrow}</p>
               <h1 className="mt-1 text-[clamp(3.6rem,10vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
                 {pitch.headline}
               </h1>
@@ -58,20 +52,18 @@ export default function Home() {
             <div className="hero-in" style={{ animationDelay: "0.12s" }}>
               <p className="mt-7 text-[clamp(1.5rem,2.6vw,2.1rem)] font-medium leading-tight tracking-[-0.02em]">
                 The whole growth team,{" "}
-                <span className="font-serif font-normal italic text-cobalt">in one person.</span>
+                <span className="whitespace-nowrap font-serif font-normal italic">in one person</span>
               </p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">{pitch.intro}</p>
             </div>
             <div className="hero-in" style={{ animationDelay: "0.20s" }}>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Magnetic>
-                  <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-paper transition hover:bg-cobalt">
-                    Get Dev
-                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </Magnetic>
-                <Link href="#specs" className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3.5 font-medium transition hover:border-ink/30">
-                  See the specs <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
+                <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-cobalt px-6 py-3.5 font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-cobalt-deep active:scale-[.98]">
+                  Get Dev
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <Link href="#specs" className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3.5 font-medium transition-[border-color,transform] duration-200 ease-out hover:border-ink/30 active:scale-[.98]">
+                  See the specs <ArrowDown className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-y-0.5" />
                 </Link>
               </div>
               {current && (
@@ -82,26 +74,23 @@ export default function Home() {
               )}
             </div>
           </div>
-          <div className="relative -mx-6 -mt-4 h-[340px] sm:h-[440px] lg:mx-0 lg:-mr-10 lg:mt-0 lg:h-[640px]">
-            <HeroScene />
+          <div className="hero-in mt-8 flex justify-center lg:mt-0 lg:justify-end" style={{ animationDelay: "0.16s" }}>
+            <FactsLabel />
           </div>
         </div>
 
-        {/* industries ticker */}
-        <div className="relative border-y border-line bg-card/60 py-5">
-          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
-            <div className="ticker flex shrink-0 gap-10 whitespace-nowrap pr-10 text-[15px] text-mute">
-              {[...industries, ...industries].map((x, i) => (
-                <span key={i} className="flex items-center gap-10">{x}<span className="h-1 w-1 rounded-full bg-ink/20" /></span>
-              ))}
-            </div>
+        {/* industries */}
+        <div className="relative border-y border-line bg-card/60">
+          <div className="mx-auto grid max-w-6xl gap-3 px-6 py-6 md:grid-cols-[220px_1fr] md:gap-12">
+            <p className="font-mono text-xs leading-6 text-mute">{industries.length} industries</p>
+            <p className="text-[15px] leading-6 text-soft">{industries.join(" · ")}</p>
           </div>
         </div>
       </section>
 
       {/* PROOF */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-line bg-line md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
           {proof.map((p, i) => (
             <Reveal key={p.label} delay={(i % 4) * 0.05} className="bg-card p-7 md:p-8">
               <CountUp value={p.value} className="block whitespace-nowrap text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.045em] tabular-nums" />
@@ -112,14 +101,14 @@ export default function Home() {
       </section>
 
       {/* WHAT IS IT */}
-      <Section id="overview" label="What it is" title={<>Not an agency. Not a consultant. <span className="font-serif font-normal italic text-mute">A product.</span></>}>
+      <Section id="overview" label="What it is" title={<>Not an agency. Not a consultant. <span className="text-mute">A product</span></>}>
         <div className="grid items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
           <WordReveal
             text="Simple in theory. Hard in practice. Take a *messy, unclear idea* and turn it into something people *actually use,* then make sure they find it."
-            className="font-serif text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.12] tracking-[-0.01em]"
+            className="font-serif text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.12] tracking-[-0.01em] text-mute"
           />
           <Reveal className="flex justify-center">
-            <FactsLabel />
+            <GrowthLoop />
           </Reveal>
         </div>
         <div className="mt-16 grid gap-4 md:grid-cols-3">
@@ -129,7 +118,7 @@ export default function Home() {
             ["AI", "Builds automations and agent workflows so the engine runs faster than the team."],
           ].map(([h, b], i) => (
             <Reveal key={h} delay={i * 0.06} className="rounded-3xl border border-line bg-card p-8">
-              <p className="font-mono text-xs text-cobalt">0{i + 1}</p>
+              <p className="font-mono text-xs text-mute">0{i + 1}</p>
               <p className="mt-6 text-2xl font-semibold tracking-tight">{h}</p>
               <p className="mt-2 leading-relaxed text-mute">{b}</p>
             </Reveal>
@@ -147,25 +136,24 @@ export default function Home() {
       <ProductFilm />
 
       {/* IN THE FIELD */}
-      <Section id="work" label="In the field" title="Where it's been deployed." intro="Products, roles and experiments, each labelled for what it is.">
+      <Section id="work" label="In the field" title="Where it's been deployed" intro="Products, roles and experiments, each labelled for what it is.">
         <div className="grid gap-4 md:grid-cols-2">
           {work.map((w, i) => {
             const wide = i === 0 || (i === work.length - 1 && i % 2 === 1);
             return (
               <Reveal key={w.slug} delay={(i % 2) * 0.06} className={wide ? "md:col-span-2" : ""}>
-                <Tilt className="h-full">
-                  <Link href={`/work/${w.slug}`} className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-8 md:p-10 ${toneCls[w.tone]} ${wide ? "min-h-[440px]" : "min-h-[420px]"}`}>
+                  <Link href={`/work/${w.slug}`} className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-8 transition-colors duration-200 ease-out md:p-10 ${toneCls[w.tone]} ${wide ? "min-h-[440px]" : "min-h-[420px]"}`}>
                     <div className="flex items-start justify-between gap-4">
                       <span className={`rounded-full px-3 py-1 text-xs ${w.tone === "paper" ? "bg-paper text-mute" : "bg-white/10 text-white/80"}`}>{w.kind}</span>
-                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition group-hover:rotate-45 ${w.tone === "paper" ? "bg-ink text-paper" : "bg-white text-ink"}`}>
-                        <ArrowUpRight className="h-4 w-4" />
+                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${w.tone === "paper" ? "bg-ink text-paper" : "bg-white text-ink"}`}>
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
                     <div className={`my-8 flex items-center gap-8 ${wide ? "md:justify-between" : "flex-col items-start"}`}>
                       <p className={`whitespace-pre-line font-serif leading-[1.02] tracking-[-0.01em] ${wide ? "text-[clamp(2.4rem,5vw,4.4rem)]" : "text-[clamp(2rem,3.4vw,2.8rem)]"}`}>
                         {w.headline}
                       </p>
-                      <div className={`${wide ? "w-full max-w-[380px]" : "w-full"} transition duration-700 group-hover:scale-[1.04]`}>
+                      <div className={wide ? "w-full max-w-[380px]" : "w-full"}>
                         <WorkCover slug={w.slug} light={w.tone === "paper"} />
                       </div>
                     </div>
@@ -184,7 +172,6 @@ export default function Home() {
                       )}
                     </div>
                   </Link>
-                </Tilt>
               </Reveal>
             );
           })}
@@ -193,12 +180,12 @@ export default function Home() {
           <p className="text-sm text-mute">Also shipped</p>
           <div className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {moreProjects.map((m) => (
-              <a key={m.name} href={m.href} className="group flex items-start justify-between gap-3 bg-card p-6 transition hover:bg-paper">
+              <a key={m.name} href={m.href} className="group flex items-start justify-between gap-3 bg-card p-6 transition-colors duration-200 ease-out hover:bg-paper">
                 <span>
-                  <span className="block font-semibold tracking-tight group-hover:text-cobalt">{m.name}</span>
+                  <span className="block font-semibold tracking-tight">{m.name}</span>
                   <span className="mt-1 block text-sm text-mute">{m.note}</span>
                 </span>
-                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-mute group-hover:text-cobalt" />
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-mute transition-colors duration-200 group-hover:text-ink" />
               </a>
             ))}
           </div>
@@ -206,7 +193,7 @@ export default function Home() {
       </Section>
 
       {/* SPECS */}
-      <Section id="specs" label="Tech specs" title={<>Every number <span className="font-serif font-normal italic text-mute">checks out.</span></>}>
+      <Section id="specs" label="Tech specs" title={<>Every number <span className="text-mute">checks out</span></>}>
         <div className="divide-y divide-line border-y border-line">
           {specs.map((g) => (
             <Reveal key={g.group} className="grid gap-6 py-10 md:grid-cols-[220px_1fr] md:gap-12">
@@ -215,7 +202,7 @@ export default function Home() {
                 {g.rows.map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-sm text-mute">{k}</dt>
-                    <dd className="mt-1.5 text-[17px] leading-snug">{v}</dd>
+                    <dd className="mt-2 text-lg leading-snug">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -225,12 +212,12 @@ export default function Home() {
       </Section>
 
       {/* RELEASE NOTES */}
-      <Section id="experience" label="Release notes" title={<>Seven versions <span className="font-serif font-normal italic text-mute">since 2022.</span></>} intro="Every role shipped an upgrade. Newest first.">
+      <Section id="experience" label="Release notes" title={<>Seven versions <span className="text-mute">since 2022</span></>} intro="Every role shipped an upgrade. Newest first.">
         <Timeline />
       </Section>
 
       {/* AVAILABLE FOR EVERYONE */}
-      <Section dark label="Compatibility" title={<>Available for <span className="font-serif font-normal italic text-cobalt">everyone</span> who needs to grow.</>}>
+      <Section dark label="Compatibility" title={<>Available for everyone <span className="text-white/50">who needs to grow</span></>}>
         <div className="grid gap-4 md:grid-cols-2">
           {audiences.map((a, i) => (
             <Reveal key={a.who} delay={(i % 2) * 0.06} className="rounded-3xl border border-white/10 p-8 md:p-10">
@@ -243,13 +230,13 @@ export default function Home() {
       </Section>
 
       {/* LIBRARY */}
-      <Section id="library" label="Library" title={<>The thinking <span className="font-serif font-normal italic text-mute">behind the work.</span></>} intro={`${library.length} research papers, articles, case studies and notes. Sourced, dated and labelled for what they are.`}>
+      <Section id="library" label="Library" title={<>The thinking <span className="text-mute">behind the work</span></>} intro={`${library.length} research papers, articles, case studies and notes. Sourced, dated and labelled for what they are.`}>
         <div className="grid gap-4 md:grid-cols-3">
           {posts.map((p, i) => (
             <Reveal key={docUrl(p)} delay={i * 0.06}>
-              <Link href={docUrl(p)} className={`group flex h-full flex-col justify-between rounded-3xl p-8 transition hover:-translate-y-1 ${i === 0 ? "bg-ink text-paper" : "border border-line bg-card hover:shadow-[0_20px_40px_-24px_rgba(12,12,13,.25)]"}`}>
+              <Link href={docUrl(p)} className={`group flex h-full flex-col justify-between rounded-3xl p-8 transition-colors duration-200 ease-out ${i === 0 ? "bg-ink text-paper hover:bg-soft" : "border border-line bg-card hover:border-ink/20"}`}>
                 <p className={`text-xs ${i === 0 ? "text-white/50" : "text-mute"}`}>{KINDS.find((k) => k.kind === p.kind)?.singular} · {p.minutes} min read</p>
-                <h3 className={`mt-8 text-2xl font-semibold leading-snug tracking-tight ${i === 0 ? "" : "group-hover:text-cobalt"}`}>{p.title}</h3>
+                <h3 className="mt-8 text-2xl font-semibold leading-snug tracking-tight">{p.title}</h3>
                 <p className={`mt-3 text-[15px] leading-relaxed ${i === 0 ? "text-white/60" : "text-mute"}`}>{p.description}</p>
               </Link>
             </Reveal>
@@ -257,22 +244,22 @@ export default function Home() {
         </div>
         <div className="mt-10 flex flex-wrap gap-2">
           {KINDS.map((k) => (
-            <Link key={k.kind} href={`/${k.kind}`} className="rounded-full bg-card px-4 py-2 text-sm ring-1 ring-line transition hover:ring-ink/30">
+            <Link key={k.kind} href={`/${k.kind}`} className="rounded-full bg-card px-4 py-2 text-sm ring-1 ring-line transition-shadow duration-200 hover:ring-ink/30">
               {k.label} <span className="text-mute">· {library.filter((d) => d.kind === k.kind).length}</span>
             </Link>
           ))}
-          <Link href="/writing" className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm text-paper transition hover:bg-cobalt">Open the library <ArrowUpRight className="h-4 w-4" /></Link>
+          <Link href="/writing" className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm text-paper transition-colors duration-200 hover:bg-soft">Open the library <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" label="FAQ" title="Questions about the product.">
+      <Section id="faq" label="FAQ" title="Questions about the product">
         <div className="divide-y divide-line rounded-3xl border border-line bg-card px-6 md:px-10">
           {faqs.map((f) => (
             <details key={f.q} className="group py-7">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium tracking-tight">
                 {f.q}
-                <Plus className="h-5 w-5 shrink-0 text-mute transition group-open:rotate-45" />
+                <Plus className="h-5 w-5 shrink-0 text-mute transition-transform duration-200 ease-out group-open:rotate-45" />
               </summary>
               <p className="mt-4 max-w-3xl leading-relaxed text-mute">{f.a}</p>
             </details>
@@ -282,35 +269,23 @@ export default function Home() {
 
       {/* CTA */}
       <section className="bg-ink px-6 pt-28 pb-24 text-paper md:pt-40">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-cobalt px-8 py-20 text-center md:py-28">
-          <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]" />
-          <svg viewBox="0 0 800 800" className="spin-slow pointer-events-none absolute left-1/2 top-1/2 w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-30" aria-hidden>
-            {[180, 260, 340].map((r, k) => (
-              <g key={r}>
-                <circle cx="400" cy="400" r={r} fill="none" stroke="#fff" strokeOpacity=".5" strokeDasharray={k === 1 ? "2 10" : undefined} />
-                <circle cx={400 + r} cy="400" r={k === 1 ? 8 : 5} fill={k === 1 ? "#ff6a3d" : "#fff"} />
-              </g>
-            ))}
-          </svg>
+        <div className="relative mx-auto max-w-6xl rounded-[32px] border border-white/10 px-8 py-20 text-center md:py-28">
           <Reveal>
-            <p className="relative font-serif text-2xl italic text-white/70">Dev Chopra</p>
-            <h2 className="relative mt-2 text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
-              Available now.
+            <h2 className="text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+              Available now
             </h2>
-            <p className="relative mx-auto mt-8 max-w-xl text-lg text-white/75">
+            <p className="mx-auto mt-8 max-w-xl text-lg text-white/70">
               Building something interesting, or need someone who moves fast across product and growth? Let&apos;s talk.
             </p>
-            <div className="relative mt-10 flex flex-wrap justify-center gap-3">
-              <Magnetic>
-                <a href={profile.bookingUrl} className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-medium text-ink transition hover:bg-ink hover:text-white">
-                  Get Dev <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </Magnetic>
-              <a href={profile.socials.linkedin} rel="me" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 font-medium text-white transition hover:bg-white/10">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a href={profile.bookingUrl} className="group inline-flex items-center gap-2 rounded-full bg-cobalt px-8 py-4 font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-cobalt-deep active:scale-[.98]">
+                Get Dev <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a href={profile.socials.linkedin} rel="me" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-4 font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-white/10 active:scale-[.98]">
                 Message on LinkedIn
               </a>
             </div>
-            <p className="relative mt-5 text-sm text-white/60">{profile.email}</p>
+            <p className="mt-6 font-mono text-sm text-white/50">{profile.email}</p>
           </Reveal>
         </div>
       </section>

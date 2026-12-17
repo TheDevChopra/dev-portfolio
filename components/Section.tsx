@@ -8,7 +8,7 @@ export function Section({ id, label, title, intro, children, dark }: {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <div className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-12">
           <p className={`flex items-center gap-2 pt-3 text-sm ${dark ? "text-white/50" : "text-mute"}`}>
-            <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+            <span className={`h-1.5 w-1.5 rounded-full ${dark ? "bg-white/30" : "bg-ink/30"}`} />
             {label}
           </p>
           <div>

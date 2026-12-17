@@ -32,7 +32,7 @@ export function LibraryHeader({ eyebrow, title, intro }: { eyebrow: string; titl
     <header className="relative overflow-hidden">
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-6 pt-36 pb-12 md:pt-44">
-        <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-cobalt" />{eyebrow}</p>
+        <p className="flex items-center gap-2 text-sm text-mute"><span className="h-1.5 w-1.5 rounded-full bg-ink/30" />{eyebrow}</p>
         <h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]">{title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">{intro}</p>
       </div>
