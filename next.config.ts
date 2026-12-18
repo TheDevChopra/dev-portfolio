@@ -20,11 +20,12 @@ const securityHeaders = [
 ];
 
 // /bhavna is a separate private site (TheDevChopra/bhavna) on its own Vercel project.
-// BHAVNA_ORIGIN can point it at another deployment.
-const bhavnaOrigin = (process.env.BHAVNA_ORIGIN || "https://bhavna-nine.vercel.app").replace(/\/$/, "");
+// Set BHAVNA_ORIGIN to that project's URL, e.g. https://bhavna-xyz.vercel.app, to serve it here.
+const bhavnaOrigin = process.env.BHAVNA_ORIGIN?.replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   async rewrites() {
+    if (!bhavnaOrigin) return [];
     return [
       { source: "/bhavna", destination: `${bhavnaOrigin}/bhavna` },
       { source: "/bhavna/:path*", destination: `${bhavnaOrigin}/bhavna/:path*` },
