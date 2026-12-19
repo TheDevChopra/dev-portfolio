@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { redis } from "@/lib/redis";
 
 // Guards /bhavna (served from the separate bhavna Vercel project, see next.config.ts).
 // The first device that opens it claims it; every other device gets a private page.
@@ -9,20 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Needs Upstash Redis connected to this Vercel project. Without it the page is served unguarded.
 
 const COOKIE = "bh_id";
-const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const EVENTS = new Set(["accepted", "need-time", "song", "whatsapp"]);
-
-async function redis(cmds: (string | number)[][]) {
-  const r = await fetch(`${kvUrl}/pipeline`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${kvToken}`, "Content-Type": "application/json" },
-    body: JSON.stringify(cmds),
-    cache: "no-store",
-  });
-  if (!r.ok) throw new Error(`redis ${r.status}`);
-  return (await r.json()) as { result?: unknown; error?: string }[];
-}
 
 function visitor(req: NextRequest, id: string) {
   const h = req.headers;
@@ -49,47 +37,51 @@ const privatePage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <body><div><h1>This page is private.</h1><p>It was made for one person only.</p></div></body></html>`;
 
 export async function proxy(req: NextRequest) {
-  if (!kvUrl || !kvToken) return NextResponse.next();
+  if (!redis) return NextResponse.next();
 
   const path = req.nextUrl.pathname.replace(/\/$/, "");
   const known = req.cookies.get(COOKIE)?.value;
-  const id = known && /^[a-f0-9-]{36}$/.test(known) ? known : crypto.randomUUID();
-  const withCookie = (res: NextResponse) => {
-    if (id !== known) {
-      res.cookies.set(COOKIE, id, { httpOnly: true, secure: true, sameSite: "lax", path: "/bhavna", maxAge: 60 * 60 * 24 * 365 });
-    }
+  const id = known && /^[a-f0-9-]{36}$/.test(known) ? known : null;
+  const blocked = () =>
+    path === "/bhavna"
+      ? new NextResponse(privatePage, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } })
+      : new NextResponse(null, { status: 403 });
+
+  // A cookie set on the forwarded page is dropped, so a new device first gets its id
+  // on a redirect back to the same page. ?k=1 marks that hop, to stop a loop where cookies are off.
+  if (!id) {
+    if (path !== "/bhavna" || req.nextUrl.searchParams.has("k")) return blocked();
+    const res = NextResponse.redirect(new URL("/bhavna?k=1", req.url), 307);
+    res.cookies.set(COOKIE, crypto.randomUUID(), { httpOnly: true, secure: true, sameSite: "lax", path: "/bhavna", maxAge: 60 * 60 * 24 * 365 });
+    res.headers.set("Cache-Control", "no-store");
     return res;
-  };
+  }
+  if (path === "/bhavna" && req.nextUrl.searchParams.has("k")) {
+    return NextResponse.redirect(new URL("/bhavna", req.url), 307);
+  }
 
   try {
-    const [, owner] = await redis([
-      ["SET", "bhavna:device", id, "NX"],
-      ["GET", "bhavna:device"],
-    ]);
-    const allowed = owner.result === id;
+    const [, owner] = await redis.pipeline().set("bhavna:device", id, { nx: true }).get<string>("bhavna:device").exec();
+    const allowed = owner === id;
 
     if (path === "/bhavna/__t") {
       const e = await req.text().then((t) => (JSON.parse(t) as { e?: string }).e).catch(() => undefined);
       if (allowed && e && EVENTS.has(e)) {
-        await redis([["LPUSH", "bhavna:events", JSON.stringify({ event: e, ...visitor(req, id) })]]);
+        await redis.lpush("bhavna:events", { event: e, ...visitor(req, id) });
       }
-      return withCookie(new NextResponse(null, { status: 204 }));
+      return new NextResponse(null, { status: 204 });
     }
 
     if (path === "/bhavna") {
-      await redis([["LPUSH", "bhavna:visits", JSON.stringify({ ...visitor(req, id), allowed })]]);
+      await redis.lpush("bhavna:visits", { ...visitor(req, id), allowed });
     }
 
     if (!allowed) {
-      return withCookie(
-        path === "/bhavna"
-          ? new NextResponse(privatePage, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } })
-          : new NextResponse(null, { status: 403 }),
-      );
+      return blocked();
     }
     const res = NextResponse.next();
     res.headers.set("Cache-Control", "private, no-store");
-    return withCookie(res);
+    return res;
   } catch (err) {
     console.error("bhavna guard", err);
     return NextResponse.next();
