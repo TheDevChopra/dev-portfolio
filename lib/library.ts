@@ -27,6 +27,9 @@ export type Doc = {
   /** Full publish time, ISO 8601 with offset (falls back to midnight UTC on `date`). */
   published: string;
   dateLabel: string;
+  /** Set when `updated` is in the frontmatter. */
+  updated?: string;
+  updatedLabel?: string;
   category: string;
   status: string;
   tags: string[];
@@ -123,7 +126,8 @@ export function getLibrary(): Doc[] {
     const instant = toInstant(rawDate);
     const date = toISO(rawDate);
     const exactDay = instant !== null || /^\d{4}-\d{2}-\d{2}/.test(String(rawDate ?? "")) || rawDate instanceof Date;
-    const rt = readingTime(body);
+    const updated = r.data.updated ? toISO(r.data.updated) : undefined;
+    const rt = readingTime(body.replace(/<[^>]+>/g, " "));
     const tags = Array.isArray(r.data.tags) ? (r.data.tags as string[]) : [];
     const related = [
       ...(Array.isArray(r.data.related_articles) ? (r.data.related_articles as string[]) : []),
@@ -138,6 +142,8 @@ export function getLibrary(): Doc[] {
       date,
       published: instant ?? `${date}T00:00:00Z`,
       dateLabel: label(date, exactDay && r.kind === "blog"),
+      updated,
+      updatedLabel: updated && label(updated, true),
       category: String(r.data.category ?? (r.kind === "blog" ? "Growth and GTM" : "")),
       status: String(r.data.status ?? ""),
       tags,

@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/writing`, lastModified: newest(), changeFrequency: "weekly", priority: 0.8 },
     ...KINDS.map((k) => ({ url: `${SITE_URL}/${k.kind}`, lastModified: newest(k.kind), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...work.map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: PROFILE_UPDATED, priority: 0.6 })),
-    ...docs.map((d) => ({ url: `${SITE_URL}${docUrl(d)}`, lastModified: d.published, priority: d.kind === "research" ? 0.7 : 0.6 })),
+    ...docs.map((d) => ({ url: `${SITE_URL}${docUrl(d)}`, lastModified: d.updated ?? d.published, priority: d.kind === "research" ? 0.7 : 0.6 })),
   ];
 }

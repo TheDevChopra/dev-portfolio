@@ -1,3 +1,5 @@
+import type { Compare } from "@/components/BeforeAfter";
+
 /**
  * SINGLE SOURCE OF TRUTH for the site, SEO metadata, JSON-LD and llms.txt.
  * Facts come from Dev's LinkedIn profile (exported Dec 2026), his résumé repo (TheDevChopra/portfolio) and public GitHub.
@@ -7,7 +9,7 @@
 
 /** Canonical origin. On Vercel this follows the project's production domain automatically. */
 /** Last real change to the profile facts (About, work pages). Update it when they change. */
-export const PROFILE_UPDATED = "2026-12-15";
+export const PROFILE_UPDATED = "2026-12-29";
 
 /** One line that separates this Dev Chopra from others with the same name (film character, actors). */
 export const DISAMBIGUATION = "Growth and GTM engineer from Delhi, India; Head of Growth at Veena. Not the Dev Chopra character in the 2000 film Dhadkan.";
@@ -260,6 +262,9 @@ export type Work = {
   approach: string;
   built: string;
   metric?: { value: string; label: string };
+  compare?: Compare[];
+  film?: { src: string; poster: string; title: string; note: string };
+  system?: { title: string; intro: string; parts: { name: string; what: string }[] };
   links?: { label: string; href: string }[];
   tone: "ink" | "blue" | "paper";
 };
@@ -288,14 +293,63 @@ export const work: Work[] = [
     slug: "veena-studio",
     name: "Veena Studio",
     kind: "Full-time role · US startup",
-    year: "2025–26",
-    headline: "From feature list\nto pain point.",
-    summary: "Founder's-office PM at an AI music company: go-to-market from scratch, customer discovery and onboarding experiments.",
-    role: "Product Manager, Founder's Office",
-    tags: ["AI audio", "GTM", "Activation"],
-    problem: "An AI-powered DAW was being sold on a generic feature list, and new users were dropping off before reaching value.",
-    approach: "Interviewed musicians to find the core pain points, rebuilt messaging around them, and A/B tested onboarding and activation flows.",
-    built: "The initial go-to-market strategy, a cross-channel launch, redesigned activation funnels and a weekly funnel-health report for the founders.",
+    year: "2025 – now",
+    headline: "New brand.\nNew growth engine.",
+    summary: "Head of Growth at Veena, an AI music studio in the browser: a rebrand, a team of AI agents that runs search and content, and tests that show whether marketing works.",
+    role: "Head of Growth (Nov 2026 – now) · Product Manager, Founder's Office (Dec 2025 – Apr 2026)",
+    tags: ["AI audio", "Rebrand", "AI agents", "SEO and AI search", "Lifecycle"],
+    problem: "Veena looked like every other dark audio tool and was sold on a list of features. New users dropped off before they finished anything, and a small team had more search, content and email work than people to do it.",
+    approach: "Interviewed musicians and rebuilt the message around what they struggle with. Then gave the brand its own look, and turned repeat growth work into AI agents with written rules, checks and a person approving the calls that matter.",
+    built: "A new homepage and product look, a new logo animation, search and content agents, a weekly newsletter format that hasn't launched yet, email tests with a comparison group, and small ad tests with written stop rules.",
+    metric: { value: "98%", label: "of search pages indexed by Google" },
+    compare: [
+      {
+        title: "Homepage",
+        note: "The same promise, \"Meet your personal music producer\", moved from a black product page to an illustrated world with a musician at the centre.",
+        before: "/work/veena-studio/homepage-before.webp", after: "/work/veena-studio/homepage-after.webp",
+        beforeLabel: "late September 2026", afterLabel: "29 December 2026",
+      },
+      {
+        title: "Studio",
+        note: "Stronger track colours, an icon for each instrument, and CoProducer in its own panel so it no longer covers the music.",
+        before: "/work/veena-studio/arrangement-before.webp", after: "/work/veena-studio/arrangement-after.webp",
+        beforeLabel: "1 October 2026", afterLabel: "29 December 2026",
+      },
+      {
+        title: "Beat maker",
+        note: "The editor lines up with the timeline, and Beat Maker and FX Chain now sit together at the top.",
+        before: "/work/veena-studio/beat-maker-before.webp", after: "/work/veena-studio/beat-maker-after.webp",
+        beforeLabel: "1 October 2026", afterLabel: "29 December 2026",
+      },
+      {
+        title: "Instruments and effects",
+        note: "One photo of a drum kit became a chain you can read from left to right: notes, instrument, output.",
+        before: "/work/veena-studio/fx-chain-before.webp", after: "/work/veena-studio/fx-chain-after.webp",
+        beforeLabel: "1 October 2026", afterLabel: "29 December 2026",
+      },
+      {
+        title: "Mix and master",
+        note: "The first step used to ask people to name every part. Now the parts arrive already named.",
+        before: "/work/veena-studio/mix-master-before.webp", after: "/work/veena-studio/mix-master-after.webp",
+        beforeLabel: "1 October 2026", afterLabel: "29 December 2026",
+      },
+    ],
+    film: {
+      src: "/work/veena-studio/end-screen.mp4", poster: "/work/veena-studio/end-screen.webp",
+      title: "The new logo animation", note: "Coloured strings bend into a ring, and the Veena mark is drawn inside it. Seven seconds, with sound.",
+    },
+    system: {
+      title: "The growth engine",
+      intro: "Each agent has a written charter, instructions, a schedule and a handoff note, so the next run knows what the last one did.",
+      parts: [
+        { name: "Head of SEO", what: "Checks indexing and signups every day, watches trends and rivals, writes one brief per page and decides what is worth doing." },
+        { name: "Articles", what: "Writes and builds the pages. Each needs a direct answer, FAQs and real facts, and must pass automated checks before it is merged." },
+        { name: "Listings", what: "Gets Veena onto the directories and lists that search engines and AI assistants read." },
+        { name: "AI answer checks", what: "Asks ChatGPT, Claude, Gemini and Perplexity the same questions every month, then works out why any answer leaves Veena out." },
+        { name: "Emails", what: "Bring new users back to a song they started. Some people get no email, so the team can see whether the emails help." },
+        { name: "People", what: "Approve homepage changes, pricing, new spend and trend posts. Agents can't invent facts, prices or quotes." },
+      ],
+    },
     links: [{ label: "veena.studio", href: "https://veena.studio" }],
     tone: "blue",
   },

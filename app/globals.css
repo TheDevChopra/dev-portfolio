@@ -58,6 +58,13 @@ body { background: var(--color-paper); color: var(--color-ink); font-feature-set
 .prose-dc ol li::marker, .prose-dc ul li::marker { color: var(--color-mute); }
 .prose-dc blockquote { border-left: 2px solid var(--color-cobalt); padding-left: 1.25rem; font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--color-ink); }
 
+/* Before/after screenshot pairs in case studies */
+.prose-dc figure { margin: 2rem 0; }
+.prose-dc figure img, .prose-dc figure video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--color-line); }
+.prose-dc .pair { display: grid; gap: .75rem; }
+@media (min-width: 640px) { .prose-dc .pair { grid-template-columns: 1fr 1fr; } }
+.prose-dc .pair span, .prose-dc figcaption { display: block; margin-top: .4rem; color: var(--color-mute); font-size: .875rem; line-height: 1.5; }
+
 /* Product film progress */
 @keyframes film-fill { from { width: 0%; } to { width: 100%; } }
 
