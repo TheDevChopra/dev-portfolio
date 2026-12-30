@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-posts.mjs && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:posts": "node scripts/check-posts.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.41.1",

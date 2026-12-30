@@ -5,7 +5,8 @@ const links = [
   ["Features", "/#features"],
   ["Work", "/#work"],
   ["Specs", "/#specs"],
-  ["Library", "/writing"],
+  ["Blog", "/blog"],
+  ["Topics", "/topics"],
   ["About", "/about"],
 ];
 

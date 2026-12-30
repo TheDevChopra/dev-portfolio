@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SITE_URL, profile } from "@/content/profile";
 import { JsonLd, personId } from "@/lib/schema";
 import { KINDS, STATUS_LABEL, docByUrl, docUrl, getDoc, getDocs, type Kind } from "@/lib/library";
+import { relatedDocs, topicUrl, topicsOf, liveTopics } from "@/lib/topics";
 import { ReadingProgress } from "./ReadingProgress";
 
 export function docParams(kind: Kind) {
@@ -36,7 +37,9 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
   const meta = KINDS.find((k) => k.kind === kind)!;
   const url = `${SITE_URL}${docUrl(d)}`;
   const related = d.related.map(docByUrl).filter(Boolean).slice(0, 3);
-  const more = related.length ? related : getDocs(kind).filter((x) => x.slug !== d.slug).slice(0, 3);
+  const more = related.length ? related : relatedDocs(d, 3);
+  const live = new Set(liveTopics().map((t) => t.topic.slug));
+  const topics = topicsOf(d).filter((t) => live.has(t.slug));
   const schemaType = kind === "research" ? "ScholarlyArticle" : kind === "blog" ? "BlogPosting" : "Article";
 
   return (
@@ -114,10 +117,13 @@ export async function DocPage({ kind, params }: { kind: Kind; params: Promise<{ 
         </aside>
         <div className="min-w-0">
           <article className="prose-dc max-w-[720px]" dangerouslySetInnerHTML={{ __html: d.html }} />
-          {d.tags.length > 0 && (
-            <div className="mt-14 flex max-w-[720px] flex-wrap gap-2">
-              {d.tags.map((t) => <span key={t} className="rounded-full bg-card px-3 py-1 text-sm text-mute ring-1 ring-line">#{t}</span>)}
-            </div>
+          {topics.length > 0 && (
+            <nav aria-label="Topics" className="mt-14 flex max-w-[720px] flex-wrap items-center gap-2">
+              <span className="mr-1 text-sm text-mute">Filed under</span>
+              {topics.map((t) => (
+                <Link key={t.slug} href={topicUrl(t)} className="rounded-full bg-card px-3 py-1 text-sm ring-1 ring-line transition-shadow duration-200 hover:ring-ink/30">{t.name}</Link>
+              ))}
+            </nav>
           )}
           <div className="mt-14 max-w-[720px] rounded-[28px] bg-ink p-8 text-paper md:p-10">
             <p className="text-2xl font-semibold tracking-tight">Written by Dev Chopra</p>

@@ -19,6 +19,8 @@ export function Footer() {
             <Link href="/blog" className="transition-colors duration-200 hover:text-white">Blog</Link>
             <a href={profile.socials.github} rel="me" className="transition-colors duration-200 hover:text-white">GitHub</a>
             <a href={profile.socials.x} rel="me" className="transition-colors duration-200 hover:text-white">X</a>
+            <Link href="/topics" className="transition-colors duration-200 hover:text-white">Topics</Link>
+            <Link href="/answers" className="transition-colors duration-200 hover:text-white">Questions</Link>
             <Link href="/about" className="transition-colors duration-200 hover:text-white">About</Link>
             <a href="/llms.txt" className="transition-colors duration-200 hover:text-white">llms.txt</a>
           </div>
