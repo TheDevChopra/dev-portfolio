@@ -7,7 +7,7 @@ import { liveTopics, topicUrl, topicsOf } from "@/lib/topics";
 import { JsonLd, collectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Blog: growth, GTM, AI search and AI agents news, answered",
+  title: "Blog: growth, GTM and AI search news, answered",
   description: "Dev Chopra's blog: the week's growth, go-to-market, AI search and AI agent news, answered for founders and early teams. Sourced, dated, and new posts most days.",
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/feed.xml" } },
 };

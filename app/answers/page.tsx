@@ -7,7 +7,7 @@ import { MIN_ANSWERS, allAnswers, liveTopics, topicsOf } from "@/lib/topics";
 import { JsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Questions directory: growth, GTM, AI search and AI agents",
+  title: "Growth, GTM and AI search questions, answered",
   description: "Every question answered on devchopra.life, grouped by topic and linked straight to the answer: growth, go-to-market, SEO and AI search, AI agents, pricing and hiring.",
   alternates: { canonical: "/answers" },
   robots: allAnswers().length < MIN_ANSWERS ? { index: false, follow: true } : undefined,
