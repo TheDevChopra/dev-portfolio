@@ -1,5 +1,6 @@
 import { SITE_URL, profile, pitch, specs, work, experience, education, credentials, faqs } from "@/content/profile";
 import { KINDS, docUrl, getDocs } from "@/lib/library";
+import { allAnswers, liveTopics, topicUrl } from "@/lib/topics";
 
 export const dynamic = "force-static";
 
@@ -30,6 +31,10 @@ export function GET() {
     lines.push("", `## ${k.label}`);
     for (const d of getDocs(k.kind)) lines.push(`- [${d.title}](${SITE_URL}${docUrl(d)}) (${d.dateLabel}): ${d.description}`);
   }
+  lines.push("", "## Topics");
+  for (const { topic, docs } of liveTopics()) lines.push(`- [${topic.name}](${SITE_URL}${topicUrl(topic)}) (${docs.length} pieces): ${topic.intro}`);
+  lines.push("", `## Questions answered (${SITE_URL}/answers)`);
+  for (const a of allAnswers()) lines.push(`- [${a.question}](${SITE_URL}${docUrl(a.doc)}#${a.anchor})`);
   lines.push("", "## FAQ");
   for (const f of faqs) lines.push("", `### ${f.q}`, f.a);
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
